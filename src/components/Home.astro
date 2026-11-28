@@ -33,7 +33,7 @@ const intro = t('Open files, edit code and run a terminal on your server over SS
     </div>
   </div></section>
   <section class="wrap section"><h2>{t('New in ', '本版更新 · ')}{tag}</h2>
-    <div class="page-links"><a href={link('docs/ssh-browser/')}>{t('Browse server-local sites from Linux','在 Linux 上访问服务器本地网页')} →</a><a href={link('videos/local-logs/')}>{t('Save session activity to this computer','将操作日志保存到本机')} →</a><a href={link(releaseGuide)}>{t('Release notes','完整更新说明')} →</a></div>
+    <div class="page-links"><a href={link(releaseGuide) + '#' + t('settings-dropdowns', '设置下拉框')}>{t('Dropdowns for mouse and keyboard','适配鼠标与键盘的下拉选择')}</a><a href={link(releaseGuide) + '#' + t('windows-startup', 'windows-启动')}>{t('Windows startup fix','Windows 启动修复')}</a><a href={link(releaseGuide)}>{t('Release notes','完整更新说明')}</a></div>
   </section>
   <script is:inline>
     // Previously shared homepage URLs used fragments instead of page paths.
