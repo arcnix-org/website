@@ -20,6 +20,6 @@ order: 2
 
 在 Windows x64 上，打开**设置 → 软件更新**可检查稳定版。阿牛桌面会校验便携 ZIP，待 SSH 断开、任务完成后替换程序。无法在应用内更新时，可使用安装器或便携 ZIP。
 
-如果首批 0.3.13 安装后无法启动，请下载 0.3.14 安装器并覆盖安装。安装在 Program Files 的全用户版本请使用安装器升级。已有服务器和设置继续保存在 `%APPDATA%\Arcnix\config.json`；WebView2 数据保存在当前用户的 `%LOCALAPPDATA%\Arcnix\WebView2`。
+如果首批 0.3.13 安装后无法启动，请下载 最新版 Windows 安装器并覆盖安装。安装在 Program Files 的全用户版本请使用安装器升级。已有服务器和设置继续保存在 `%APPDATA%\Arcnix\config.json`；WebView2 数据保存在当前用户的 `%LOCALAPPDATA%\Arcnix\WebView2`。
 
 macOS 用户可下载新版 DMG，Linux 用户可按处理器架构下载新版压缩包。官网下载区也提供各包的 SHA-256 校验文件。
