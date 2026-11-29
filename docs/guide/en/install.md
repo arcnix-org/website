@@ -18,8 +18,8 @@ Choose the archive for your computer’s CPU. `uname -m` reports `x86_64` for x6
 
 ## Updating
 
-On Windows x64, open **Settings → Updates** to check for stable releases. Arcnix verifies the portable ZIP and replaces the program when your SSH session and tasks are finished. If an in-app update is unavailable, use the installer or portable ZIP.
+On Windows x64, open **Settings → Updates** to check for stable releases. From 0.3.16 onward, Arcnix verifies the portable ZIP for writable installations or the official installer for protected folders. When your SSH session and tasks are finished, choose **Restart and install**. For protected folders, Windows asks for administrator approval. If an in-app update is unavailable, use the installer or portable ZIP.
 
-If an early 0.3.13 installation will not start, download the current Windows installer and install it over the existing version. Use the installer to upgrade an all-users installation in Program Files. Existing servers and settings remain in `%APPDATA%\Arcnix\config.json`; WebView2 data is stored in the current user's `%LOCALAPPDATA%\Arcnix\WebView2`.
+If an early 0.3.13 installation will not start, download the current Windows installer and install it over the existing version. If an older version reports that the application directory is not writable, run the current Windows installer once to upgrade. Existing servers and settings remain in `%APPDATA%\Arcnix\config.json`; WebView2 data is stored in the current user's `%LOCALAPPDATA%\Arcnix\WebView2`.
 
 For macOS, download the new DMG. For Linux, download the new archive for your CPU. The downloads section also links to the SHA-256 checksums for each package.
