@@ -1,24 +1,24 @@
 {
-  "version": "0.6.2",
+  "version": "0.6.3",
   "highlights": [
     {
       "anchor": {
-        "en": "ssh-authentication",
-        "zh-cn": "ssh-认证与凭据"
+        "en": "default-openssh-configuration-import",
+        "zh-cn": "默认-openssh-配置导入"
       },
       "label": {
-        "en": "Keyboard-interactive SSH auth and per-method credentials",
-        "zh-cn": "SSH keyboard-interactive 认证与分方式凭据设置"
+        "en": "Import your default OpenSSH configuration",
+        "zh-cn": "导入默认 OpenSSH 配置"
       }
     },
     {
       "anchor": {
-        "en": "macos-remote-desktop-sync",
-        "zh-cn": "macos-远程桌面同步"
+        "en": "duplicates-and-same-address-entries",
+        "zh-cn": "重复配置与同地址条目"
       },
       "label": {
-        "en": "macOS remote desktop settings sync fix",
-        "zh-cn": "修复 macOS 远程桌面设置同步"
+        "en": "Preview duplicate and same-address entries",
+        "zh-cn": "预览重复配置与同地址条目"
       }
     }
   ]
