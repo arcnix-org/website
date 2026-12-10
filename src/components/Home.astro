@@ -1,7 +1,7 @@
 ---
 import SiteLayout from './SiteLayout.astro';
 import Icon from './Icon.astro';
-import { releaseGuide, sitePath, tag, translate, type Locale } from '../lib/site';
+import { releaseGuide, releaseHighlights, sitePath, tag, translate, type Locale } from '../lib/site';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = translate(locale);
@@ -34,8 +34,9 @@ const intro = t('Open files, edit code and run a terminal on your server over SS
   </div></section>
   <section class="wrap section"><h2>{t('New in ', '本版更新 · ')}{tag}</h2>
     <div class="page-links">
-      <a href={link(releaseGuide) + '#' + t('windows-stability', 'windows-稳定性')}>{t('Windows stability fixes', 'Windows 稳定性修复')}</a>
-      <a href={link(releaseGuide) + '#' + t('windows-stability', 'windows-稳定性')}>{t('Saved crash reports and error dialogs', '崩溃报告保存与错误提示')}</a>
+      {releaseHighlights.map(item => (
+        <a href={link(releaseGuide) + '#' + item.anchor[locale]}>{item.label[locale]}</a>
+      ))}
     </div>
   </section>
   <script is:inline>

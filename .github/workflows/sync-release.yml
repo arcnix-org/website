@@ -1,0 +1,88 @@
+name: Sync Arcnix release
+on:
+  repository_dispatch:
+    types: [arcnix-release]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Arcnix release version to sync (e.g. 0.6.2). Leave empty for latest stable release."
+        required: false
+        type: string
+  schedule:
+    - cron: "0 2 * * *"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-arcnix-release
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Sync release metadata and scaffold notes
+        id: sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISPATCH_VERSION: ${{ github.event.client_payload.version || github.event.inputs.version || '' }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n "$DISPATCH_VERSION" ]]; then
+            args+=(--version "$DISPATCH_VERSION")
+          fi
+          python3 tools/sync_release.py "${args[@]}"
+          version=$(python3 -c 'import json; print(json.load(open("src/data/release.json"))["version"])')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [[ -n "$(git status --porcelain)" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build and verify updated site
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run build
+          python3 tools/check_site.py
+      - name: Create or update release sync pull request
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.sync.outputs.version }}
+        run: |
+          set -euo pipefail
+          branch="sync/release-v${VERSION}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add src/data/release.json docs/guide/en/ docs/guide/zh-cn/
+          git commit -m "Update website for Arcnix ${VERSION}"
+          git push --force-with-lease origin "$branch"
+          title="Update website for Arcnix ${VERSION}"
+          body=$(cat <<EOF
+          Automated release sync for [Arcnix v${VERSION}](https://github.com/arcnix-org/arcnix/releases/tag/v${VERSION}).
+
+          - Updated \`src/data/release.json\` to \`${VERSION}\` after verifying all release assets and \`SHA256SUMS\`.
+          - Scaffolded bilingual release notes under \`docs/guide/en/\` and \`docs/guide/zh-cn/\`.
+          - Verified with \`npm run build\` and \`python3 tools/check_site.py\`.
+
+          Review and polish the bilingual release notes and homepage highlights before merging.
+          EOF
+          )
+          existing=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')
+          if [[ -n "$existing" ]]; then
+            gh pr edit "$existing" --title "$title" --body "$body"
+          else
+            gh pr create --base main --head "$branch" --title "$title" --body "$body"
+          fi
