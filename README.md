@@ -10,13 +10,15 @@ Edit the user guides in [docs/guide/en](docs/guide/en) and [docs/guide/zh-cn](do
 
 ## Release sync
 
-The active version and homepage release highlights live in [src/data/release.json](src/data/release.json). Run `python3 tools/sync_release.py` to check `arcnix-org/arcnix` for the latest stable GitHub Release, verify that all platform assets and `SHA256SUMS` are published, update `src/data/release.json`, and scaffold matching bilingual release notes. Run `python3 tools/sync_release.py --check` to verify whether the site matches the latest upstream release.
+The active version and homepage release highlights live in [src/data/release.json](src/data/release.json). Run `python3 tools/sync_release.py` to check the latest stable Arcnix release, verify platform asset digests against `SHA256SUMS`, update `src/data/release.json`, and scaffold bilingual release notes. Run `python3 tools/sync_release.py --check` to verify the current website version and the upstream downloads.
 
 `.github/workflows/sync-release.yml` automates this by opening a pull request when:
 
 - `arcnix-org/arcnix` sends an `arcnix-release` `repository_dispatch` event after publishing a stable release,
 - a maintainer triggers the workflow manually with `workflow_dispatch`, or
 - the daily scheduled check detects a newer stable release.
+
+Install a private GitHub App on `arcnix-org/website` only, with read and write access to repository contents and pull requests. Set the Actions variable `WEBSITE_SYNC_APP_CLIENT_ID` and secret `WEBSITE_SYNC_APP_PRIVATE_KEY` in both repositories. The sync workflow leaves open PRs available for human edits and review. A maintainer merges the PR to publish the site.
 
 English is served at `/` and Simplified Chinese at `/zh-cn/`. Both have independent workspace, operations, video, download and guide pages. Each walkthrough has its own URL, MP4, poster and bilingual captions. Video transcripts are built from the captions. Product screenshots in `public/media` come from the Arcnix desktop test fixtures.
 
