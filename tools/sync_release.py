@@ -8,6 +8,7 @@ import re
 import sys
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,7 +37,7 @@ def http_get_text(url: str, accept: str = "application/vnd.github+json") -> str:
         "X-GitHub-Api-Version": "2022-11-28",
     }
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if token:
+    if token and urlsplit(url).hostname == "api.github.com":
         headers["Authorization"] = f"Bearer {token}"
     req = Request(url, headers=headers)
     with urlopen(req, timeout=30) as resp:
@@ -77,11 +78,31 @@ def parse_version(raw: str) -> str:
 
 def verify_assets(release: dict, version: str) -> None:
     tag = f"v{version}"
-    names = {asset["name"] for asset in release.get("assets", [])}
-    expected = {f"arcnix-{tag}-{suffix}" for suffix in EXPECTED_ASSET_SUFFIXES} | {"SHA256SUMS"}
-    missing = sorted(expected - names)
+    assets = {asset["name"]: asset for asset in release.get("assets", [])}
+    packages = {f"arcnix-{tag}-{suffix}" for suffix in EXPECTED_ASSET_SUFFIXES}
+    expected = packages | {"SHA256SUMS"}
+    missing = sorted(expected - assets.keys())
     if missing:
         raise SystemExit(f"Release {tag} is missing expected assets: {', '.join(missing)}")
+    base_url = f"https://github.com/{UPSTREAM_REPO}/releases/download/{tag}/"
+    for name in sorted(expected):
+        asset = assets[name]
+        if (
+            asset.get("state") != "uploaded"
+            or asset.get("size", 0) <= 0
+            or asset.get("browser_download_url") != base_url + name
+        ):
+            raise SystemExit(f"Release {tag} has an invalid download for {name}.")
+
+    checksums = {}
+    for line in http_get_text(base_url + "SHA256SUMS", accept="text/plain").splitlines():
+        match = re.fullmatch(r"([0-9a-f]{64})  (.+)", line)
+        if not match or match[2] in checksums:
+            raise SystemExit(f"Release {tag} has an invalid SHA256SUMS file.")
+        checksums[match[2]] = match[1]
+    for name in sorted(packages):
+        if name not in checksums or assets[name].get("digest") != f"sha256:{checksums[name]}":
+            raise SystemExit(f"Release {tag} has a missing or mismatched checksum for {name}.")
 
 
 def next_guide_order() -> int:
@@ -218,6 +239,9 @@ def main() -> int:
 
     if current_version == version:
         print(f"Website is already on Arcnix v{version}.")
+        return 0
+    if current_version and tuple(map(int, current_version.split("."))) > tuple(map(int, version.split("."))):
+        print(f"Website is already on a newer release (v{current_version}).")
         return 0
 
     scaffolded = scaffold_guides(version, release, dry_run=args.dry_run)
