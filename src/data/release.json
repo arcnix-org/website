@@ -1,24 +1,14 @@
 {
-  "version": "0.6.3",
+  "version": "0.6.5",
   "highlights": [
     {
       "anchor": {
-        "en": "default-openssh-configuration-import",
-        "zh-cn": "默认-openssh-配置导入"
+        "en": "release-highlights",
+        "zh-cn": "更新要点"
       },
       "label": {
-        "en": "Import your default OpenSSH configuration",
-        "zh-cn": "导入默认 OpenSSH 配置"
-      }
-    },
-    {
-      "anchor": {
-        "en": "duplicates-and-same-address-entries",
-        "zh-cn": "重复配置与同地址条目"
-      },
-      "label": {
-        "en": "Preview duplicate and same-address entries",
-        "zh-cn": "预览重复配置与同地址条目"
+        "en": "Read the Arcnix 0.6.5 release notes",
+        "zh-cn": "查看阿牛桌面 0.6.5 更新要点"
       }
     }
   ]
