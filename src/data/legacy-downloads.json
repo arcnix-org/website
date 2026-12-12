@@ -1,0 +1,8 @@
+[
+  {"platform":"windows-amd64","kind":"installer","suffix":"windows-amd64-setup.exe"},
+  {"platform":"windows-amd64","kind":"portable","suffix":"windows-amd64.zip"},
+  {"platform":"macos-arm64","kind":"disk-image","suffix":"macos-arm64.dmg"},
+  {"platform":"macos-amd64","kind":"disk-image","suffix":"macos-amd64.dmg"},
+  {"platform":"linux-amd64","kind":"tarball","suffix":"linux-amd64.tar.gz"},
+  {"platform":"linux-arm64","kind":"tarball","suffix":"linux-arm64.tar.gz"}
+]

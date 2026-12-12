@@ -1,4 +1,6 @@
 ---
+import releaseData from '../data/release.json';
+import legacy from '../data/legacy-downloads.json';
 import SiteLayout from './SiteLayout.astro';
 import Icon from './Icon.astro';
 import { tag, repo, releaseGuide, sitePath, translate, type Locale } from '../lib/site';
@@ -8,21 +10,30 @@ const t = translate(locale);
 const guide = sitePath(locale, 'docs/');
 const release = `${repo}/releases/tag/${tag}`;
 const asset = (file: string) => `${repo}/releases/download/${tag}/${file}`;
-const binary = (suffix: string) => asset(`arcnix-${tag}-${suffix}`);
+type Package = { platform: string; kind: string; name: string };
+const manifest = (releaseData as { manifest?: { packages: Package[] } }).manifest;
+const packages = manifest?.packages ?? legacy.map(row => ({
+  ...row, name: 'arcnix-' + tag + '-' + row.suffix,
+}));
 const platforms = [
-  { name: 'Windows', detail: t('x64 · WebView2 Runtime', 'x64 · 需要 WebView2'), downloads: [
-    { name: t('Download installer', '下载安装器'), suffix: 'windows-amd64-setup.exe', type: '.exe' },
-    { name: t('Portable ZIP', '便携版 ZIP'), suffix: 'windows-amd64.zip', type: '.zip' },
-  ] },
-  { name: 'macOS', detail: t('macOS 13 or later', 'macOS 13 及以上'), downloads: [
-    { name: 'Apple Silicon', suffix: 'macos-arm64.dmg', type: '.dmg' },
-    { name: 'Intel', suffix: 'macos-amd64.dmg', type: '.dmg' },
-  ] },
-  { name: 'Linux', detail: t('glibc 2.39+ · GTK 3 · WebKitGTK 4.1', 'glibc 2.39+ · GTK 3 · WebKitGTK 4.1'), downloads: [
-    { name: 'x64', suffix: 'linux-amd64.tar.gz', type: '.tar.gz' },
-    { name: 'ARM64', suffix: 'linux-arm64.tar.gz', type: '.tar.gz' },
-  ] },
-];
+  { name: 'Windows', detail: t('x64 · WebView2 Runtime', 'x64 · 需要 WebView2') },
+  { name: 'macOS', detail: t('macOS 13 or later', 'macOS 13 及以上') },
+  { name: 'Linux', detail: t('glibc 2.39+ · GTK 3 · WebKitGTK 4.1', 'glibc 2.39+ · GTK 3 · WebKitGTK 4.1') },
+].map(platform => ({
+  ...platform,
+  downloads: packages.filter(pkg => pkg.platform.startsWith(platform.name.toLowerCase() + '-')).map(pkg => {
+    const arch = pkg.platform.split('-')[1];
+    const cpu = arch === 'amd64' ? 'x64' : arch.toUpperCase();
+    const file = pkg.name;
+    switch (pkg.kind) {
+      case 'installer': return { file, name: t('Download installer', '下载安装器'), type: '.exe' };
+      case 'portable': return { file, name: t('Portable ZIP', '便携版 ZIP'), type: '.zip' };
+      case 'disk-image': return { file, name: arch === 'arm64' ? 'Apple Silicon' : arch === 'amd64' ? 'Intel' : cpu, type: '.dmg' };
+      case 'tarball': return { file, name: cpu, type: '.tar.gz' };
+      default: throw new Error('Unsupported package: ' + file);
+    }
+  }),
+}));
 ---
 <SiteLayout locale={locale} title={t('Downloads', '下载')} description={t('Get the latest stable Arcnix release for Windows, macOS or Linux and verify your download.', '下载适用于 Windows、macOS 和 Linux 的最新稳定版，并核对文件校验值。')}>
   <section class="downloads" id="downloads"><div class="wrap section">
@@ -36,7 +47,7 @@ const platforms = [
         <h2>{platform.name}</h2>
         <p>{platform.detail}</p>
         <ul>{platform.downloads.map((download, downloadIndex) => <li>
-          <a class:list={['platform-download', { 'featured-download': index === 0 && downloadIndex === 0 }]} href={binary(download.suffix)}>
+          <a class:list={['platform-download', { 'featured-download': index === 0 && downloadIndex === 0 }]} href={asset(download.file)}>
             <Icon name="download" /><span>{download.name}</span><small>{download.type}</small>
           </a>
         </li>)}</ul>

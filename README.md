@@ -10,6 +10,8 @@ Edit the user guides in [docs/guide/en](docs/guide/en) and [docs/guide/zh-cn](do
 
 ## Release sync
 
+For releases with a `release-manifest.json`, the sync checks the manifest against GitHub and `SHA256SUMS`, verifies package names, sizes and digests, and stores the verified metadata for offline site builds. Earlier releases use the six legacy downloads.
+
 The active version and homepage release highlights live in [src/data/release.json](src/data/release.json). Run `python3 tools/sync_release.py` to check the latest stable Arcnix release, verify platform asset digests against `SHA256SUMS`, update `src/data/release.json`, and scaffold bilingual release notes. Run `python3 tools/sync_release.py --check` to verify the current website version and the upstream downloads.
 
 `.github/workflows/sync-release.yml` automates this by opening a pull request when:

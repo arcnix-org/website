@@ -49,7 +49,7 @@ class TranslationRepairTests(unittest.TestCase):
         with (
             patch.object(sys, "argv", ["sync_release.py"]),
             patch.object(sync, "fetch_release", return_value={"tag_name": "v1.2.3", "body": "- Release item"}),
-            patch.object(sync, "verify_assets") as verify,
+            patch.object(sync, "verify_assets", return_value=None) as verify,
             patch.object(sync, "fetch_changelog_bullets", return_value=["- 更新说明"]),
         ):
             self.assertEqual(sync.main(), 0)
