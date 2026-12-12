@@ -1,7 +1,7 @@
 import release from '../data/release.json';
 
-export type Locale = 'en' | 'zh-cn';
 export const locales = ['en', 'zh-cn'] as const;
+export type Locale = typeof locales[number];
 export const sections = ['workspace', 'operations', 'videos', 'docs', 'downloads'] as const;
 export type Section = typeof sections[number];
 
@@ -15,7 +15,7 @@ export const version = release.version;
 export const tag = `v${version}`;
 export const releaseGuide = `docs/release-${version.replaceAll('.', '-')}/`;
 export const releaseHighlights: readonly ReleaseHighlight[] = release.highlights;
-export const sitePath = (locale: Locale, path = '') => (locale === 'en' ? '/' : '/zh-cn/') + path;
+export const sitePath = (locale: Locale, path = '') => (locale === 'en' ? '/' : `/${locale}/`) + path;
 export const translate = (locale: Locale) => (en: string, zh: string) => locale === 'en' ? en : zh;
 export function sectionNames(locale: Locale): Record<Section, string> {
   const t = translate(locale);

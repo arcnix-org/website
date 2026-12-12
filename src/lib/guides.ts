@@ -6,28 +6,23 @@ export const guidePath = (locale: Locale, slug = '') =>
 
 export async function guideRoutes() {
   const entries = await getCollection('guides');
+  const byId = new Map(entries.map(entry => [entry.id, entry]));
+  const slugs = new Set(['quick-start', 'install']);
+  for (const { id } of entries) slugs.add(id.slice(id.indexOf('/') + 1));
+
   return locales.flatMap(locale => {
-    const pages = entries.filter(entry => entry.id.startsWith(locale + '/'))
-      .sort((a, b) => a.data.order - b.data.order);
-    const topics = pages.map(entry => ({
-      slug: entry.id.split('/')[1], title: entry.data.title, description: entry.data.description,
+    const pages = Array.from(slugs, slug => {
+      const article = byId.get(`${locale}/${slug}`);
+      if (!article) throw new Error(`Missing guide: docs/guide/${locale}/${slug}.md`);
+      return { slug, article };
+    }).sort((a, b) => a.article.data.order - b.article.data.order || a.slug.localeCompare(b.slug, 'en'));
+    const topics = pages.map(({ slug, article: { data } }) => ({
+      slug, title: data.title, description: data.description,
     }));
-    for (const slug of ['quick-start', 'install']) {
-      if (!topics.some(topic => topic.slug === slug)) {
-        throw new Error(`Missing guide: docs/guide/${locale}/${slug}.md`);
-      }
-    }
-    const other = locale === 'en' ? 'zh-cn' : 'en';
-    const route = (slug: string, article?: (typeof pages)[number]) => ({
+    const route = (slug: string, article?: (typeof entries)[number]) => ({
       params: { path: guidePath(locale, slug).slice(1, -1) },
       props: { locale, slug, topics, article },
     });
-    return [route(''), ...pages.map((article, index) => {
-      const slug = topics[index].slug;
-      if (!entries.some(entry => entry.id === other + '/' + slug)) {
-        throw new Error(`Missing ${other} translation of ${slug}`);
-      }
-      return route(slug, article);
-    })];
+    return [route(''), ...pages.map(({ slug, article }) => route(slug, article))];
   });
 }

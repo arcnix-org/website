@@ -6,7 +6,7 @@ The bilingual Astro site for [arcnix.org](https://arcnix.org). Arcnix desktop de
 
 Use Node.js 24 LTS and npm. Run `npm ci` and `npm run dev`. Run `npm run build` for a production build and `npm run preview` to serve it locally.
 
-Edit the user guides in [docs/guide/en](docs/guide/en) and [docs/guide/zh-cn](docs/guide/zh-cn). Give matching translations the same filename and set the title, description and navigation order in frontmatter. Use `npm run dev` to preview edits at `/docs/` and `/zh-cn/docs/`. Merging a guide change into this repository’s `main` automatically builds and publishes the site.
+Edit the user guides in [docs/guide/en](docs/guide/en) and [docs/guide/zh-cn](docs/guide/zh-cn). Give matching translations the same relative path, including any subdirectories, and set the title, description and navigation order in frontmatter. Guides with the same order are sorted by their full slug. Use `npm run dev` to preview edits at `/docs/` and `/zh-cn/docs/`. Merging a guide change into this repository’s `main` automatically builds and publishes the site.
 
 ## Release sync
 
