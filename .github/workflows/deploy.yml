@@ -21,6 +21,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - run: node --test tools/transcript.test.ts
       - run: npm ci
       - run: npm run build
       - name: Verify generated pages, translations and media

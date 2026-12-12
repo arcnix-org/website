@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import SiteLayout from './SiteLayout.astro';
 import { sitePath, translate, type Locale } from '../lib/site';
 import { videos, type Video } from '../lib/videos';
+import { transcript as parseTranscript } from '../lib/transcript';
 interface Props { locale: Locale; clip?: Video }
 const { locale, clip } = Astro.props;
 const t = translate(locale);
@@ -13,11 +14,8 @@ const lang = t('en', 'zh-CN');
 const title = clip?.title ?? t('Video walkthroughs', '操作实录');
 const description = clip?.description ?? t('Watch short, captioned recordings of everyday tasks in the Arcnix desktop.', '观看阿牛桌面的实际操作过程。每段短片都有中英文字幕和文字步骤。');
 const base = clip ? '/media/'+clip.media : '';
-const transcript = clip ? readFileSync(resolve('public/media', clip.media+'.'+lang+'.vtt'), 'utf8')
-  .trim().split(/\r?\n\s*\r?\n/).slice(1).map(block => {
-    const [cue, ...lines] = block.split(/\r?\n/);
-    return { time: cue.slice(3, 8), words: lines.join(' ') };
-  }) : [];
+const captions = clip && resolve('public/media', clip.media+'.'+lang+'.vtt');
+const transcript = captions ? parseTranscript(readFileSync(captions, 'utf8'), captions) : [];
 const related = clip ? all.filter(item => item.slug !== clip.slug).sort((a,b) => Number(b.guide === clip.guide) - Number(a.guide === clip.guide)).slice(0,2) : [];
 ---
 <SiteLayout locale={locale} title={title} description={description} image={clip ? base+'.webp' : '/media/transfer-tour.webp'}>
