@@ -26,6 +26,7 @@ jobs:
       - name: Verify generated pages, translations and media
         run: |
           python3 -m py_compile tools/check_site.py tools/sync_release.py
+          python3 -m unittest discover -s tools
           python3 tools/check_site.py
       - name: Deploy production
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

@@ -78,9 +78,14 @@ def parse_version(raw: str) -> str:
 
 def verify_assets(release: dict, version: str) -> None:
     tag = f"v{version}"
-    assets = {asset["name"]: asset for asset in release.get("assets", [])}
     packages = {f"arcnix-{tag}-{suffix}" for suffix in EXPECTED_ASSET_SUFFIXES}
     expected = packages | {"SHA256SUMS"}
+    assets = {}
+    for asset in release.get("assets", []):
+        name = asset["name"]
+        if name in assets:
+            raise SystemExit(f"Release {tag} has a duplicate asset: {name}.")
+        assets[name] = asset
     missing = sorted(expected - assets.keys())
     if missing:
         raise SystemExit(f"Release {tag} is missing expected assets: {', '.join(missing)}")
@@ -173,36 +178,6 @@ def scaffold_guides(version: str, release: dict | None, dry_run: bool) -> bool:
     return True
 
 
-def update_release_json(version: str, scaffolded: bool, dry_run: bool) -> bool:
-    current = json.loads(RELEASE_DATA.read_text(encoding="utf-8"))
-    if current.get("version") == version:
-        return False
-
-    updated = {
-        "version": version,
-        "highlights": (
-            [
-                {
-                    "anchor": {"en": "release-highlights", "zh-cn": "更新要点"},
-                    "label": {
-                        "en": f"Read the Arcnix {version} release notes",
-                        "zh-cn": f"查看阿牛桌面 {version} 更新要点",
-                    },
-                }
-            ]
-            if scaffolded
-            else current.get("highlights", [])
-        ),
-    }
-    if not dry_run:
-        RELEASE_DATA.write_text(
-            json.dumps(updated, indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-            newline="\n",
-        )
-    return True
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", help="Target stable version (e.g. 0.6.2 or v0.6.2). Defaults to latest GitHub release.")
@@ -245,9 +220,15 @@ def main() -> int:
         return 0
 
     scaffolded = scaffold_guides(version, release, dry_run=args.dry_run)
-    changed = update_release_json(version, scaffolded=scaffolded, dry_run=args.dry_run)
+    # Curated labels and heading anchors belong only to their original release.
+    if not args.dry_run:
+        RELEASE_DATA.write_text(
+            json.dumps({"version": version, "highlights": []}, indent=2) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
     prefix = "[dry-run] " if args.dry_run else ""
-    print(f"{prefix}Updated website release metadata from v{current_version} to v{version} (changed={changed}, scaffolded={scaffolded}).")
+    print(f"{prefix}Updated website release metadata from v{current_version} to v{version} (scaffolded={scaffolded}).")
     return 0
 
 
