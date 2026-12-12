@@ -72,6 +72,10 @@ jobs:
         run: |
           set -euo pipefail
           branch="sync/release-v${VERSION}"
+          if git diff --quiet -- src/data/release.json; then
+            # The original release branch may still exist after its PR was merged.
+            branch="sync/repair-notes-v${VERSION}"
+          fi
           existing=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
             -f state=open -f base=main -f "head=$GITHUB_REPOSITORY_OWNER:$branch" \
             --jq '.[0].html_url // empty')
@@ -101,8 +105,8 @@ jobs:
           body=$(cat <<EOF
           Automated release sync for [Arcnix v${VERSION}](https://github.com/arcnix-org/arcnix/releases/tag/v${VERSION}).
 
-          - Updated \`src/data/release.json\` to \`${VERSION}\` after verifying all release assets and \`SHA256SUMS\`.
-          - Scaffolded bilingual release notes under \`docs/guide/en/\` and \`docs/guide/zh-cn/\`.
+          - Verified platform metadata and checked the published digests against \`SHA256SUMS\`.
+          - Added any missing release notes under \`docs/guide/en/\` and \`docs/guide/zh-cn/\`.
           - Verified with \`npm run build\` and \`python3 tools/check_site.py\`.
 
           Review and polish the bilingual release notes and homepage highlights before merging.

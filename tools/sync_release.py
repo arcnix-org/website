@@ -105,7 +105,13 @@ def verify_assets(release: dict, version: str) -> None:
             raise SystemExit(f"Release {tag} has a missing or mismatched checksum for {name}.")
 
 
-def next_guide_order() -> int:
+def guide_order(en_path: Path, zh_path: Path) -> int:
+    # A repaired translation should appear in the same position as its peer.
+    for path in (en_path, zh_path):
+        if path.is_file():
+            match = ORDER_RE.search(path.read_text(encoding="utf-8"))
+            if match:
+                return int(match[1])
     max_order = 0
     for path in EN_GUIDES.glob("*.md"):
         match = ORDER_RE.search(path.read_text(encoding="utf-8"))
@@ -123,21 +129,24 @@ def extract_github_bullets(body: str) -> list[str]:
     return bullets
 
 
+def guide_paths(version: str) -> tuple[Path, Path]:
+    filename = f"release-{version.replace('.', '-')}.md"
+    return EN_GUIDES / filename, ZH_GUIDES / filename
+
+
 def scaffold_guides(version: str, release: dict | None, dry_run: bool) -> bool:
-    slug = f"release-{version.replace('.', '-')}"
-    en_path = EN_GUIDES / f"{slug}.md"
-    zh_path = ZH_GUIDES / f"{slug}.md"
+    en_path, zh_path = guide_paths(version)
     if en_path.exists() and zh_path.exists():
         return False
 
-    order = next_guide_order()
+    order = guide_order(en_path, zh_path)
     tag = f"v{version}"
 
     en_bullets = extract_github_bullets((release or {}).get("body") or "")
     if not en_bullets:
         en_bullets = [f"- Release {version} packages and updates. See the full GitHub release notes for details."]
 
-    zh_bullets = fetch_changelog_bullets(version) if release is not None else []
+    zh_bullets = fetch_changelog_bullets(version) if release is not None and not zh_path.exists() else []
     if not zh_bullets:
         zh_bullets = [f"- 发布 {version} 版本更新，完整变更请查看 GitHub 发布说明。"]
 
@@ -234,11 +243,22 @@ def main() -> int:
                 file=sys.stderr,
             )
             return 1
+        missing = [str(path) for path in guide_paths(version) if not path.is_file()]
+        if missing:
+            print(f"Missing release notes: {', '.join(missing)}", file=sys.stderr)
+            return 1
         print(f"Website release metadata is in sync with {UPSTREAM_REPO} v{version}.")
         return 0
 
     if current_version == version:
-        print(f"Website is already on Arcnix v{version}.")
+        # Without an upstream release or a local translation, there is no
+        # source for reconstructing the current release's editorial content.
+        has_source = release is not None or any(path.is_file() for path in guide_paths(version))
+        if has_source and scaffold_guides(version, release, dry_run=args.dry_run):
+            prefix = "[dry-run] " if args.dry_run else ""
+            print(f"{prefix}Scaffold missing release notes for Arcnix v{version}.")
+        else:
+            print(f"Website is already on Arcnix v{version}.")
         return 0
     if current_version and tuple(map(int, current_version.split("."))) > tuple(map(int, version.split("."))):
         print(f"Website is already on a newer release (v{current_version}).")
