@@ -72,9 +72,11 @@ jobs:
         run: |
           set -euo pipefail
           branch="sync/release-v${VERSION}"
+          # A merged release branch may still exist without the new metadata.
           if git diff --quiet -- src/data/release.json; then
-            # The original release branch may still exist after its PR was merged.
             branch="sync/repair-notes-v${VERSION}"
+          elif [[ "$(git show HEAD:src/data/release.json | jq -er '.version')" == "$VERSION" ]]; then
+            branch="sync/manifest-v${VERSION}"
           fi
           existing=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
             -f state=open -f base=main -f "head=$GITHUB_REPOSITORY_OWNER:$branch" \
