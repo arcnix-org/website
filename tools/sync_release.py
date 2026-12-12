@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -20,14 +21,11 @@ SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 ORDER_RE = re.compile(r"^order:\s*(\d+)\s*$", re.MULTILINE)
 CHANGELOG_SECTION_RE = re.compile(r"^##\s+(\d+\.\d+\.\d+)\b[^\n]*\n(.*?)(?=^##\s+|\Z)", re.MULTILINE | re.DOTALL)
 
-EXPECTED_ASSET_SUFFIXES = (
-    "windows-amd64-setup.exe",
-    "windows-amd64.zip",
-    "macos-arm64.dmg",
-    "macos-amd64.dmg",
-    "linux-amd64.tar.gz",
-    "linux-arm64.tar.gz",
-)
+MANIFEST = "release-manifest.json"
+# Published versions before the manifest are immutable. Keep these downloads
+# available and require their platform/kind pairs in all later releases.
+LEGACY = json.loads((ROOT / "src/data/legacy-downloads.json").read_text(encoding="utf-8"))
+EXPECTED_ASSET_SUFFIXES = tuple(item["suffix"] for item in LEGACY)
 
 
 def http_get_text(url: str, accept: str = "application/vnd.github+json") -> str:
@@ -76,38 +74,85 @@ def parse_version(raw: str) -> str:
     return cleaned
 
 
-def verify_assets(release: dict, version: str) -> None:
+def verify_assets(release: dict, version: str) -> dict | None:
     tag = f"v{version}"
-    packages = {f"arcnix-{tag}-{suffix}" for suffix in EXPECTED_ASSET_SUFFIXES}
-    expected = packages | {"SHA256SUMS"}
+    base_url = f"https://github.com/{UPSTREAM_REPO}/releases/download/{tag}/"
     assets = {}
     for asset in release.get("assets", []):
         name = asset["name"]
         if name in assets:
             raise SystemExit(f"Release {tag} has a duplicate asset: {name}.")
         assets[name] = asset
-    missing = sorted(expected - assets.keys())
-    if missing:
-        raise SystemExit(f"Release {tag} is missing expected assets: {', '.join(missing)}")
-    base_url = f"https://github.com/{UPSTREAM_REPO}/releases/download/{tag}/"
-    for name in sorted(expected):
-        asset = assets[name]
-        if (
-            asset.get("state") != "uploaded"
-            or asset.get("size", 0) <= 0
-            or asset.get("browser_download_url") != base_url + name
-        ):
-            raise SystemExit(f"Release {tag} has an invalid download for {name}.")
 
+    def checked(name):
+        asset = assets.get(name)
+        if (not asset or asset.get("state") != "uploaded"
+                or type(asset.get("size")) is not int or asset["size"] <= 0
+                or asset.get("browser_download_url") != base_url + name):
+            raise SystemExit(f"Release {tag} has a missing or invalid download for {name}.")
+        return asset
+
+    checked("SHA256SUMS")
     checksums = {}
     for line in http_get_text(base_url + "SHA256SUMS", accept="text/plain").splitlines():
         match = re.fullmatch(r"([0-9a-f]{64})  (.+)", line)
         if not match or match[2] in checksums:
             raise SystemExit(f"Release {tag} has an invalid SHA256SUMS file.")
         checksums[match[2]] = match[1]
-    for name in sorted(packages):
-        if name not in checksums or assets[name].get("digest") != f"sha256:{checksums[name]}":
+
+    def verified(name):
+        asset = checked(name)
+        if name not in checksums or asset.get("digest") != f"sha256:{checksums[name]}":
             raise SystemExit(f"Release {tag} has a missing or mismatched checksum for {name}.")
+        return asset
+
+    if MANIFEST not in assets and MANIFEST not in checksums:
+        for suffix in EXPECTED_ASSET_SUFFIXES:
+            verified(f"arcnix-{tag}-{suffix}")
+        return None
+
+    published = verified(MANIFEST)
+    raw = http_get_text(base_url + MANIFEST, accept="application/json").encode("utf-8")
+    if len(raw) != published["size"] or hashlib.sha256(raw).hexdigest() != checksums[MANIFEST]:
+        raise SystemExit(f"Release {tag} manifest does not match its published bytes.")
+    try:
+        manifest = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"Malformed release manifest for {tag}.") from exc
+    if (not isinstance(manifest, dict) or type(manifest.get("schema")) is not int
+            or manifest["schema"] != 1 or manifest.get("version") != version
+            or not isinstance(manifest.get("commit"), str)
+            or not re.fullmatch("[a-f0-9]{40}", manifest["commit"])
+            or not isinstance(manifest.get("packages"), list)):
+        raise SystemExit(f"Invalid release manifest for {tag}.")
+
+    seen = set()
+    names = set()
+    formats = {
+        "installer": ("windows", "-setup.exe"), "portable": ("windows", ".zip"),
+        "disk-image": ("macos", ".dmg"), "tarball": ("linux", ".tar.gz"),
+    }
+    for item in manifest["packages"]:
+        if (not isinstance(item, dict) or type(item.get("size")) is not int
+                or not all(isinstance(item.get(key), str) for key in ("platform", "kind", "name", "target"))):
+            raise SystemExit(f"Malformed manifest package for {tag}.")
+        platform, kind = item["platform"], item["kind"]
+        system, suffix = formats.get(kind, ("", ""))
+        name = item["name"]
+        if (not system or not re.fullmatch(system + "-[a-z0-9_]+", platform)
+                or name != f"arcnix-{tag}-{platform}{suffix}"
+                or not re.fullmatch("[a-z0-9_-]+", item.get("target", ""))
+                or (platform, kind) in seen or name in names):
+            raise SystemExit(f"Invalid or duplicate manifest package: {name}")
+        asset = verified(name)
+        if item.get("size") != asset["size"] or item.get("sha256") != checksums[name]:
+            raise SystemExit(f"Manifest package disagrees with the release: {name}")
+        names.add(name)
+        seen.add((platform, kind))
+    required = {(row["platform"], row["kind"]) for row in LEGACY}
+    if not required <= seen or set(checksums) != names | {MANIFEST}:
+        raise SystemExit(f"Release {tag} manifest is incomplete or disagrees with SHA256SUMS.")
+    return manifest
 
 
 def guide_order(en_path: Path, zh_path: Path) -> int:
@@ -187,6 +232,11 @@ def scaffold_guides(version: str, release: dict | None, dry_run: bool) -> bool:
     return True
 
 
+def save_release(data: dict) -> None:
+    RELEASE_DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n",
+                            encoding="utf-8", newline="\n")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", help="Target stable version (e.g. 0.6.2 or v0.6.2). Defaults to latest GitHub release.")
@@ -198,6 +248,7 @@ def main() -> int:
     current = json.loads(RELEASE_DATA.read_text(encoding="utf-8"))
     current_version = current.get("version", "")
 
+    manifest = None
     if args.skip_remote_check:
         if not args.version:
             raise SystemExit("--skip-remote-check requires --version")
@@ -209,7 +260,9 @@ def main() -> int:
             print(f"Skipping draft/prerelease {release.get('tag_name')}.")
             return 0
         version = parse_version(release["tag_name"])
-        verify_assets(release, version)
+        manifest = verify_assets(release, version)
+        if current_version == version and current.get("manifest") and current["manifest"] != manifest:
+            raise SystemExit(f"Published manifest changed for existing release v{version}.")
 
     if args.check:
         if current_version != version:
@@ -217,6 +270,9 @@ def main() -> int:
                 f"Website release metadata is out of date: local={current_version}, upstream={version}",
                 file=sys.stderr,
             )
+            return 1
+        if manifest and current.get("manifest") != manifest:
+            print("Website has not synced the published release manifest.", file=sys.stderr)
             return 1
         missing = [str(path) for path in guide_paths(version) if not path.is_file()]
         if missing:
@@ -226,6 +282,9 @@ def main() -> int:
         return 0
 
     if current_version == version:
+        if manifest and not current.get("manifest") and not args.dry_run:
+            current["manifest"] = manifest
+            save_release(current)
         # Without an upstream release or a local translation, there is no
         # source for reconstructing the current release's editorial content.
         has_source = release is not None or any(path.is_file() for path in guide_paths(version))
@@ -242,11 +301,10 @@ def main() -> int:
     scaffolded = scaffold_guides(version, release, dry_run=args.dry_run)
     # Curated labels and heading anchors belong only to their original release.
     if not args.dry_run:
-        RELEASE_DATA.write_text(
-            json.dumps({"version": version, "highlights": []}, indent=2) + "\n",
-            encoding="utf-8",
-            newline="\n",
-        )
+        updated = {"version": version, "highlights": []}
+        if manifest:
+            updated["manifest"] = manifest
+        save_release(updated)
     prefix = "[dry-run] " if args.dry_run else ""
     print(f"{prefix}Updated website release metadata from v{current_version} to v{version} (scaffolded={scaffolded}).")
     return 0
