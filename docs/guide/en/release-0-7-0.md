@@ -1,0 +1,102 @@
+---
+title: "Arcnix 0.7.0 release notes"
+description: "Changes and downloads for Arcnix 0.7.0."
+order: 26
+---
+
+## Release highlights
+
+- Centralize assembly of remote maintenance programs by @chrislearn in https://github.com/arcnix-org/arcnix/pull/146
+- Use one application catalog for discovery and installation status by @chrislearn in https://github.com/arcnix-org/arcnix/pull/151
+- Verify the embedded editor against Monaco sources in CI by @chrislearn in https://github.com/arcnix-org/arcnix/pull/157
+- Require named Linux integration cases and fixture evidence in CI by @chrislearn in https://github.com/arcnix-org/arcnix/pull/158
+- Borrow retained metric samples when rendering charts by @chrislearn in https://github.com/arcnix-org/arcnix/pull/159
+- Share editor file request handling across local and SSH sessions by @chrislearn in https://github.com/arcnix-org/arcnix/pull/163
+- Keep OpenSSH alias previews consistent with imported profiles by @chrislearn in https://github.com/arcnix-org/arcnix/pull/147
+- Cancel terminal investigation requests and bound model work by @chrislearn in https://github.com/arcnix-org/arcnix/pull/148
+- Exercise the non-UTF-8 SFTP directory contract in Linux CI by @chrislearn in https://github.com/arcnix-org/arcnix/pull/166
+- Verify draft assets before publishing and prevent release overwrites by @chrislearn in https://github.com/arcnix-org/arcnix/pull/154
+- Keep SFTP directories browsable when a name cannot be addressed by @chrislearn in https://github.com/arcnix-org/arcnix/pull/155
+- Remove implicit local data migrations from startup and path lookups by @chrislearn in https://github.com/arcnix-org/arcnix/pull/167
+- Share task record pagination limits across hosts and navigation by @chrislearn in https://github.com/arcnix-org/arcnix/pull/156
+- Reuse batch preflight workers and defer spawning until a submission slot opens by @chrislearn in https://github.com/arcnix-org/arcnix/pull/160
+- Use named installation sources throughout App Center by @chrislearn in https://github.com/arcnix-org/arcnix/pull/161
+- Protect unsaved documents across workspaces during configuration restore by @chrislearn in https://github.com/arcnix-org/arcnix/pull/143
+- Recover pending Office uploads when a cache record is unreadable by @chrislearn in https://github.com/arcnix-org/arcnix/pull/144
+- Distinguish SFTP directory EOF from read failures by @chrislearn in https://github.com/arcnix-org/arcnix/pull/165
+- Release SFTP copy slots while transfers wait and bound file dispatch by @chrislearn in https://github.com/arcnix-org/arcnix/pull/145
+- Route file failures directly to typed completion events by @chrislearn in https://github.com/arcnix-org/arcnix/pull/150
+- Keep terminals responsive during input and resize bursts by @chrislearn in https://github.com/arcnix-org/arcnix/pull/152
+- Settle Code file requests on errors and WebView teardown by @chrislearn in https://github.com/arcnix-org/arcnix/pull/162
+- Track GPU sample status independently of warning text by @chrislearn in https://github.com/arcnix-org/arcnix/pull/153
+- Run Glory Wry unit tests in the Arcnix workspace by @chrislearn in https://github.com/arcnix-org/arcnix/pull/164
+- Consolidate English documentation and repair local links by @chrislearn in https://github.com/arcnix-org/arcnix/pull/142
+- Separate native upload IPC routing from WebView creation by @chrislearn in https://github.com/arcnix-org/arcnix/pull/168
+- Charge Windows drag downloads against the global transfer limit by @chrislearn in https://github.com/arcnix-org/arcnix/pull/169
+- Publish a verified release manifest from the build target matrix by @chrislearn in https://github.com/arcnix-org/arcnix/pull/170
+- Release remote editor readers in one teardown operation by @chrislearn in https://github.com/arcnix-org/arcnix/pull/174
+- Reject editor work before registering unreachable replies by @chrislearn in https://github.com/arcnix-org/arcnix/pull/171
+- Persist detached UI configuration edits before publishing them by @chrislearn in https://github.com/arcnix-org/arcnix/pull/172
+- Route worker replies before switching workspaces and isolate transfer retries by @chrislearn in https://github.com/arcnix-org/arcnix/pull/175
+- Reject stale configuration writes and lock reviewed restores by @chrislearn in https://github.com/arcnix-org/arcnix/pull/149
+- Report partial directory searches and preserve typed editor file failures by @chrislearn in https://github.com/arcnix-org/arcnix/pull/177
+- Own pause and cancellation flags per transfer attempt by @chrislearn in https://github.com/arcnix-org/arcnix/pull/173
+- Load embedded editor resources on demand by @chrislearn in https://github.com/arcnix-org/arcnix/pull/178
+- Expose monitoring APIs through the observability domain by @chrislearn in https://github.com/arcnix-org/arcnix/pull/176
+- Bound directory reads across the router and filesystem workers by @chrislearn in https://github.com/arcnix-org/arcnix/pull/180
+- Expose maintenance APIs through their owning domain by @chrislearn in https://github.com/arcnix-org/arcnix/pull/182
+- Select desktop updates from the verified release manifest by @chrislearn in https://github.com/arcnix-org/arcnix/pull/179
+- Preserve file error types across administrator retries by @chrislearn in https://github.com/arcnix-org/arcnix/pull/181
+- Move SSH search cursors and reviewed pages into the editor session by @chrislearn in https://github.com/arcnix-org/arcnix/pull/186
+- Bound monitoring reads across views and surface rejected refreshes by @chrislearn in https://github.com/arcnix-org/arcnix/pull/184
+- Avoid waiting for remote files in synchronous Windows drops by @chrislearn in https://github.com/arcnix-org/arcnix/pull/185
+- Send keepalives and apply parked log replies without swapping workspaces by @chrislearn in https://github.com/arcnix-org/arcnix/pull/187
+- Expose core APIs through eight domains and remove root forwarding by @chrislearn in https://github.com/arcnix-org/arcnix/pull/189
+- Measure Windows Code Editor readiness, working set and package size by @chrislearn in https://github.com/arcnix-org/arcnix/pull/188
+- Keep transfer identity stable and consolidate retry history by @chrislearn in https://github.com/arcnix-org/arcnix/pull/183
+- Measure WebView2 and host memory across alternating editor builds by @chrislearn in https://github.com/arcnix-org/arcnix/pull/190
+- Route native player events without swapping workspaces by @chrislearn in https://github.com/arcnix-org/arcnix/pull/192
+- Dispatch transfers to their owning workers without swapping workspaces by @chrislearn in https://github.com/arcnix-org/arcnix/pull/191
+- Bound pending PDF opens and stop reads when the tab closes by @chrislearn in https://github.com/arcnix-org/arcnix/pull/193
+- Check Explorer drops under SFTP contention and verify staging cleanup by @chrislearn in https://github.com/arcnix-org/arcnix/pull/194
+- Centralize session app cleanup and stop tunnels while snapshots remain alive by @chrislearn in https://github.com/arcnix-org/arcnix/pull/195
+- Disconnect parked sessions without swapping the foreground workspace by @chrislearn in https://github.com/arcnix-org/arcnix/pull/199
+- Route connection loss directly to its owning session by @chrislearn in https://github.com/arcnix-org/arcnix/pull/202
+- Alternate editor benchmark order and report working set variability by @chrislearn in https://github.com/arcnix-org/arcnix/pull/196
+- Bound retained PDF documents and page rendering across workspaces by @chrislearn in https://github.com/arcnix-org/arcnix/pull/197
+- Keep package browser reads retryable after worker rejection by @chrislearn in https://github.com/arcnix-org/arcnix/pull/198
+- Bound image and Office requests and interrupt stale remote reads by @chrislearn in https://github.com/arcnix-org/arcnix/pull/200
+- Limit APT description reads to visible packages by @chrislearn in https://github.com/arcnix-org/arcnix/pull/201
+- Route terminal events and directory listings to their owning sessions by @chrislearn in https://github.com/arcnix-org/arcnix/pull/204
+- Dispatch child directory listings without swapping the foreground workspace by @chrislearn in https://github.com/arcnix-org/arcnix/pull/206
+- Save fallback shell layouts through the owning session journal by @chrislearn in https://github.com/arcnix-org/arcnix/pull/208
+- Track idle working sets and WebView pages across editor reopen cycles by @chrislearn in https://github.com/arcnix-org/arcnix/pull/203
+- Stop stale image and Office reads when the viewer or tab closes by @chrislearn in https://github.com/arcnix-org/arcnix/pull/205
+- Stream APT listings and cancel stale package reads by @chrislearn in https://github.com/arcnix-org/arcnix/pull/207
+- Measure PDF reader memory and recovery after closing large documents by @chrislearn in https://github.com/arcnix-org/arcnix/pull/209
+- Keep large PDF page images out of the Wry command queue by @chrislearn in https://github.com/arcnix-org/arcnix/pull/210
+- Route desktop save acknowledgements and conflicts to their owning session by @chrislearn in https://github.com/arcnix-org/arcnix/pull/211
+- Restore desktop preferences directly in the owning session by @chrislearn in https://github.com/arcnix-org/arcnix/pull/213
+- Filter APT results before SSH transfer and flag truncated package lists by @chrislearn in https://github.com/arcnix-org/arcnix/pull/214
+- Serve bitmap previews through expiring local assets shared with PDF pages by @chrislearn in https://github.com/arcnix-org/arcnix/pull/212
+- Preserve dense PDF page resolution with bounded raster strips by @chrislearn in https://github.com/arcnix-org/arcnix/pull/215
+- Route parked shell launches and desktop replies to the owning session by @chrislearn in https://github.com/arcnix-org/arcnix/pull/216
+- Page through APT results with inventory revision checks by @chrislearn in https://github.com/arcnix-org/arcnix/pull/217
+- Bound raster canvas and animation work before image preview by @chrislearn in https://github.com/arcnix-org/arcnix/pull/218
+- Refine magnified PDF text with one bounded viewport raster by @chrislearn in https://github.com/arcnix-org/arcnix/pull/219
+- Test AVIF and WebP animation limits with encoded sequences by @chrislearn in https://github.com/arcnix-org/arcnix/pull/220
+- Reload changed APT inventories without updating package indexes by @chrislearn in https://github.com/arcnix-org/arcnix/pull/221
+- Apply application discovery directly to the owning desktop session by @chrislearn in https://github.com/arcnix-org/arcnix/pull/222
+- Measure PDF page turns and close latency during viewport refinement by @chrislearn in https://github.com/arcnix-org/arcnix/pull/223
+- Skip APT name parsing after filling the search page by @chrislearn in https://github.com/arcnix-org/arcnix/pull/224
+- Route pure-data ServerApps replies directly to owning sessions by @chrislearn in https://github.com/arcnix-org/arcnix/pull/225
+- Separate image viewer cache and window lifecycle memory metrics by @chrislearn in https://github.com/arcnix-org/arcnix/pull/226
+- Tune PDF viewport debounce to 120ms and add scroll/contention probes by @chrislearn in https://github.com/arcnix-org/arcnix/pull/227
+- Hash APT pagination stream in parallel via tee and prefer mawk by @chrislearn in https://github.com/arcnix-org/arcnix/pull/228
+- Route desktop, media, and file ServerApps replies directly to owning sessions by @chrislearn in https://github.com/arcnix-org/arcnix/pull/229
+- Route Compose, Nginx, Fail2ban, Caddy, Firewall, and Schedule replies to owning sessions by @chrislearn in https://github.com/arcnix-org/arcnix/pull/230
+- Route software, Redis, and Docker ServerApps replies to owning sessions by @chrislearn in https://github.com/arcnix-org/arcnix/pull/231
+- Automatically resolve desktop sync conflicts without prompting users by @chrislearn in https://github.com/arcnix-org/arcnix/pull/232
+- Upgrade Glory, Kartis and Sapid to 0.13.0 by @chrislearn in https://github.com/arcnix-org/arcnix/pull/233
+
+[Download Arcnix 0.7.0](/downloads/) · [Full release notes on GitHub](https://github.com/arcnix-org/arcnix/releases/tag/v0.7.0)

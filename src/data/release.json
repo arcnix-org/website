@@ -1,15 +1,59 @@
 {
-  "version": "0.6.5",
-  "highlights": [
-    {
-      "anchor": {
-        "en": "release-highlights",
-        "zh-cn": "更新要点"
+  "version": "0.7.0",
+  "highlights": [],
+  "manifest": {
+    "schema": 1,
+    "version": "0.7.0",
+    "commit": "85abf84d2c0c4b3dcfe05e98eebf10a3886cde72",
+    "packages": [
+      {
+        "name": "arcnix-v0.7.0-windows-amd64-setup.exe",
+        "platform": "windows-amd64",
+        "target": "x86_64-pc-windows-msvc",
+        "kind": "installer",
+        "size": 88277674,
+        "sha256": "49115f114e9afa3e5a39f4b6f5528d6aac76f809770d0559c4cd52933c390bca"
       },
-      "label": {
-        "en": "Read the Arcnix 0.6.5 release notes",
-        "zh-cn": "查看阿牛桌面 0.6.5 更新要点"
+      {
+        "name": "arcnix-v0.7.0-windows-amd64.zip",
+        "platform": "windows-amd64",
+        "target": "x86_64-pc-windows-msvc",
+        "kind": "portable",
+        "size": 94487848,
+        "sha256": "c9a27c91d95224473998b9cfe3b5fe6fa82e9bd3a63b88ef76f8787d91aae2d0"
+      },
+      {
+        "name": "arcnix-v0.7.0-macos-arm64.dmg",
+        "platform": "macos-arm64",
+        "target": "aarch64-apple-darwin",
+        "kind": "disk-image",
+        "size": 43594999,
+        "sha256": "5aa5e50741cb53168381cba794cf45e3f244a9b9dfd6f9b315508bd57a435a78"
+      },
+      {
+        "name": "arcnix-v0.7.0-macos-amd64.dmg",
+        "platform": "macos-amd64",
+        "target": "x86_64-apple-darwin",
+        "kind": "disk-image",
+        "size": 45793641,
+        "sha256": "bc809a76f35510947bf441f08e62992655af69d547660e4b98492cf6177cf691"
+      },
+      {
+        "name": "arcnix-v0.7.0-linux-amd64.tar.gz",
+        "platform": "linux-amd64",
+        "target": "x86_64-unknown-linux-gnu",
+        "kind": "tarball",
+        "size": 42464564,
+        "sha256": "e2d425c730ce6a6bf89cac43b3ac840670ffbae7298e7d1188ec02c933628ad8"
+      },
+      {
+        "name": "arcnix-v0.7.0-linux-arm64.tar.gz",
+        "platform": "linux-arm64",
+        "target": "aarch64-unknown-linux-gnu",
+        "kind": "tarball",
+        "size": 43123676,
+        "sha256": "9e9d0bc5906af58951750f6d20bc8cf04f4c71a518bfb6c84b7887a4e164a344"
       }
-    }
-  ]
+    ]
+  }
 }
