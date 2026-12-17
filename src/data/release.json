@@ -1,58 +1,58 @@
 {
-  "version": "0.7.3",
+  "version": "0.7.4",
   "highlights": [],
   "manifest": {
     "schema": 1,
-    "version": "0.7.3",
-    "commit": "d189b05e938f1e4c3ac0dc25c25fbb039b861d6e",
+    "version": "0.7.4",
+    "commit": "746fbbdeaef44046f7436b7523753bae1343e0a7",
     "packages": [
       {
-        "name": "arcnix-v0.7.3-windows-amd64-setup.exe",
+        "name": "arcnix-v0.7.4-windows-amd64-setup.exe",
         "platform": "windows-amd64",
         "target": "x86_64-pc-windows-msvc",
         "kind": "installer",
-        "size": 89131769,
-        "sha256": "561866d2e39355970e6a952d92905fddd186eed9bebaa27373d45718d6bcd120"
+        "size": 89144201,
+        "sha256": "b1e59f496d368c9476daec20023b2be221dfe91a8220e79418cf1dc676ff8903"
       },
       {
-        "name": "arcnix-v0.7.3-windows-amd64.zip",
+        "name": "arcnix-v0.7.4-windows-amd64.zip",
         "platform": "windows-amd64",
         "target": "x86_64-pc-windows-msvc",
         "kind": "portable",
-        "size": 95496838,
-        "sha256": "6dd4d549ab7db7a5f49e065d16e32ab7370078ae304da55f0898fbd1bee2932f"
+        "size": 95517865,
+        "sha256": "4d11015b30e26470a5a8770a27c8cd44a3a891221aa78c638a3f8a973a856a50"
       },
       {
-        "name": "arcnix-v0.7.3-macos-arm64.dmg",
+        "name": "arcnix-v0.7.4-macos-arm64.dmg",
         "platform": "macos-arm64",
         "target": "aarch64-apple-darwin",
         "kind": "disk-image",
-        "size": 44558023,
-        "sha256": "0ccbcfd7917bbb2de2b9a797da56340029223afb14906ae41ca67fca227fd98f"
+        "size": 44610685,
+        "sha256": "7bb360b408da97227c7a1ae7d23254e13722f636a0f6c024b918d1377e9987ed"
       },
       {
-        "name": "arcnix-v0.7.3-macos-amd64.dmg",
+        "name": "arcnix-v0.7.4-macos-amd64.dmg",
         "platform": "macos-amd64",
         "target": "x86_64-apple-darwin",
         "kind": "disk-image",
-        "size": 46812046,
-        "sha256": "3ea39e7e0dead2a4645b88ab7e566be2cbd17555e62fa6f0fe01ac93c8c05e2b"
+        "size": 46867986,
+        "sha256": "9400a23ac1bb5ee0cfa9011053d7cd7a882cb642be0862a0028e6ace907d02a0"
       },
       {
-        "name": "arcnix-v0.7.3-linux-amd64.tar.gz",
+        "name": "arcnix-v0.7.4-linux-amd64.tar.gz",
         "platform": "linux-amd64",
         "target": "x86_64-unknown-linux-gnu",
         "kind": "tarball",
-        "size": 43566006,
-        "sha256": "25bcd19c596f0e5225bdd3601541847ca6ed562bad1ecc5ad39870b00354281f"
+        "size": 43635131,
+        "sha256": "00bbee9eb3dc8d29cf5baf9d79d4296564afb4952c403e5b53340a86242571a8"
       },
       {
-        "name": "arcnix-v0.7.3-linux-arm64.tar.gz",
+        "name": "arcnix-v0.7.4-linux-arm64.tar.gz",
         "platform": "linux-arm64",
         "target": "aarch64-unknown-linux-gnu",
         "kind": "tarball",
-        "size": 44053603,
-        "sha256": "85b5356b7d6fdef38ecdfa59f0e77ad3be0ad5303c34759e2e198151276ff70e"
+        "size": 44082571,
+        "sha256": "67a2bd73cebab59ac8e07b27a94cc3168334eda18b6b32e85fa55f9adc0b54ca"
       }
     ]
   }
