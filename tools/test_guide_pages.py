@@ -59,7 +59,13 @@ class GuideTests(unittest.TestCase):
 
     def test_guide_navigation_and_downloads(self):
         for locale, docs in (("en", "/docs/"), ("zh-cn", "/zh-cn/docs/")):
-            guides = [docs + file.stem + "/" for file in (ROOT / "docs/guide" / locale).glob("*.md")]
+            # Astro normalizes slugs, including nested index.md files. Use the emitted
+            # routes for the exact URLs and count source files independently.
+            output = DIST / docs.lstrip("/")
+            guides = [docs + page.parent.relative_to(output).as_posix() + "/"
+                      for page in output.rglob("index.html") if page.parent != output]
+            sources = (ROOT / "docs/guide" / locale).rglob("*.md")
+            self.assertEqual(len(guides), len(list(sources)))
             index = GuidePage(docs)
             self.assertCountEqual(index.article_links, guides)
             releases = [link for link in index.article_links if link.startswith(docs + "release-")]
