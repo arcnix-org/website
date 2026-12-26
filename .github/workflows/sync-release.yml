@@ -44,7 +44,9 @@ jobs:
           python3 tools/sync_release.py "${args[@]}"
           version=$(python3 -c 'import json; print(json.load(open("src/data/release.json"))["version"])')
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          if [[ -n "$(git status --porcelain)" ]]; then
+          # Freeze the candidate before the build, including new translations.
+          git add src/data/release.json docs/guide/en/ docs/guide/zh-cn/
+          if ! git diff --cached --quiet; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -55,6 +57,7 @@ jobs:
           npm ci
           npm run build
           python3 tools/check_site.py
+          git diff --exit-code
       - name: Create website sync token
         if: steps.sync.outputs.changed == 'true'
         id: website-token
@@ -73,7 +76,7 @@ jobs:
           set -euo pipefail
           branch="sync/release-v${VERSION}"
           # A merged release branch may still exist without the new metadata.
-          if git diff --quiet -- src/data/release.json; then
+          if git diff --cached --quiet -- src/data/release.json; then
             branch="sync/repair-notes-v${VERSION}"
           elif [[ "$(git show HEAD:src/data/release.json | jq -er '.version')" == "$VERSION" ]]; then
             branch="sync/manifest-v${VERSION}"
@@ -89,18 +92,19 @@ jobs:
           branch_ref="refs/heads/$branch"
           if git ls-remote --exit-code --heads origin "$branch_ref"; then
             git fetch origin "$branch_ref"
-            remote_version=$(git show FETCH_HEAD:src/data/release.json | python3 -c 'import json, sys; print(json.load(sys.stdin)["version"])')
-            if [[ "$remote_version" != "$VERSION" ]]; then
-              echo "::error::The existing sync branch targets $remote_version, expected $VERSION."
+            # Never present stale files (or overwrite an editor's changes) on retry.
+            if ! git diff --cached --quiet FETCH_HEAD --; then
+              echo "::error::Existing $branch differs from the verified site. Review the branch manually."
               exit 1
             fi
+            verified_head=$(git rev-parse FETCH_HEAD)
           else
             status=$?
             if [[ "$status" -ne 2 ]]; then exit "$status"; fi
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add src/data/release.json docs/guide/en/ docs/guide/zh-cn/
             git commit -m "Update website for Arcnix ${VERSION}"
+            verified_head=$(git rev-parse HEAD)
             git push --force-with-lease="$branch_ref:" origin "HEAD:$branch_ref"
           fi
           title="Update website for Arcnix ${VERSION}"
@@ -109,9 +113,9 @@ jobs:
 
           - Verified platform metadata and checked the published digests against \`SHA256SUMS\`.
           - Added any missing release notes under \`docs/guide/en/\` and \`docs/guide/zh-cn/\`.
-          - Verified with \`npm run build\` and \`python3 tools/check_site.py\`.
+          - Verified commit ${verified_head} with \`npm run build\` and \`python3 tools/check_site.py\`.
 
-          Review and polish the bilingual release notes and homepage highlights before merging.
+          Write English highlights for the features shipped in this release and review both translations before merging.
           EOF
           )
           gh api "repos/$GITHUB_REPOSITORY/pulls" \

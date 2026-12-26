@@ -74,6 +74,11 @@ def parse_version(raw: str) -> str:
     return cleaned
 
 
+def legacy_release(version: str) -> bool:
+    # 0.7.1 is the first version with a manifest in the website release history.
+    return tuple(map(int, version.split("."))) < (0, 7, 1)
+
+
 def verify_assets(release: dict, version: str) -> dict | None:
     tag = f"v{version}"
     base_url = f"https://github.com/{UPSTREAM_REPO}/releases/download/{tag}/"
@@ -106,7 +111,7 @@ def verify_assets(release: dict, version: str) -> dict | None:
             raise SystemExit(f"Release {tag} has a missing or mismatched checksum for {name}.")
         return asset
 
-    if MANIFEST not in assets and MANIFEST not in checksums:
+    if legacy_release(version) and MANIFEST not in assets and MANIFEST not in checksums:
         for suffix in EXPECTED_ASSET_SUFFIXES:
             verified(f"arcnix-{tag}-{suffix}")
         return None
@@ -119,6 +124,20 @@ def verify_assets(release: dict, version: str) -> dict | None:
         manifest = json.loads(raw)
     except json.JSONDecodeError as exc:
         raise SystemExit(f"Malformed release manifest for {tag}.") from exc
+    names = validate_manifest(manifest, version)
+    for item in manifest["packages"]:
+        name = item["name"]
+        asset = verified(name)
+        if item["size"] != asset["size"] or item["sha256"] != checksums[name]:
+            raise SystemExit(f"Manifest package disagrees with the release: {name}")
+    if set(checksums) != names | {MANIFEST}:
+        raise SystemExit(f"Release {tag} manifest disagrees with SHA256SUMS.")
+    return manifest
+
+
+def validate_manifest(manifest: dict, version: str) -> set[str]:
+    """Check the same package contract during sync and on offline builds."""
+    tag = f"v{version}"
     if (not isinstance(manifest, dict) or type(manifest.get("schema")) is not int
             or manifest["schema"] != 1 or manifest.get("version") != version
             or not isinstance(manifest.get("commit"), str)
@@ -133,7 +152,8 @@ def verify_assets(release: dict, version: str) -> dict | None:
         "disk-image": ("macos", ".dmg"), "tarball": ("linux", ".tar.gz"),
     }
     for item in manifest["packages"]:
-        if (not isinstance(item, dict) or type(item.get("size")) is not int
+        if (not isinstance(item, dict) or type(item.get("size")) is not int or item["size"] <= 0
+                or not isinstance(item.get("sha256"), str) or not re.fullmatch("[0-9a-f]{64}", item["sha256"])
                 or not all(isinstance(item.get(key), str) for key in ("platform", "kind", "name", "target"))):
             raise SystemExit(f"Malformed manifest package for {tag}.")
         platform, kind = item["platform"], item["kind"]
@@ -144,15 +164,23 @@ def verify_assets(release: dict, version: str) -> dict | None:
                 or not re.fullmatch("[a-z0-9_-]+", item.get("target", ""))
                 or (platform, kind) in seen or name in names):
             raise SystemExit(f"Invalid or duplicate manifest package: {name}")
-        asset = verified(name)
-        if item.get("size") != asset["size"] or item.get("sha256") != checksums[name]:
-            raise SystemExit(f"Manifest package disagrees with the release: {name}")
         names.add(name)
         seen.add((platform, kind))
     required = {(row["platform"], row["kind"]) for row in LEGACY}
-    if not required <= seen or set(checksums) != names | {MANIFEST}:
-        raise SystemExit(f"Release {tag} manifest is incomplete or disagrees with SHA256SUMS.")
-    return manifest
+    if not required <= seen:
+        raise SystemExit(f"Release {tag} manifest is incomplete.")
+    return names
+
+
+def download_names(release: dict) -> set[str]:
+    version = release.get("version")
+    if not isinstance(version, str) or not SEMVER_RE.fullmatch(version):
+        raise SystemExit("Invalid release version in src/data/release.json")
+    if "manifest" in release:
+        return validate_manifest(release["manifest"], version)
+    if legacy_release(version):
+        return {f"arcnix-v{version}-{suffix}" for suffix in EXPECTED_ASSET_SUFFIXES}
+    raise SystemExit(f"Missing release manifest for v{version}")
 
 
 def guide_order(en_path: Path, zh_path: Path) -> int:
@@ -170,15 +198,6 @@ def guide_order(en_path: Path, zh_path: Path) -> int:
     return max_order + 1
 
 
-def extract_github_bullets(body: str) -> list[str]:
-    bullets: list[str] = []
-    for raw in body.splitlines():
-        line = raw.strip()
-        if line.startswith(("* ", "- ")) and not line.startswith("**Full Changelog**"):
-            bullets.append("- " + line[2:].strip())
-    return bullets
-
-
 def guide_paths(version: str) -> tuple[Path, Path]:
     filename = f"release-{version.replace('.', '-')}.md"
     return EN_GUIDES / filename, ZH_GUIDES / filename
@@ -192,10 +211,9 @@ def scaffold_guides(version: str, release: dict | None, dry_run: bool) -> bool:
     order = guide_order(en_path, zh_path)
     tag = f"v{version}"
 
-    en_bullets = extract_github_bullets((release or {}).get("body") or "")
-    if not en_bullets:
-        en_bullets = [f"- Release {version} packages and updates. See the full GitHub release notes for details."]
-
+    release_url = f"https://github.com/{UPSTREAM_REPO}/releases/tag/{tag}"
+    # GitHub's generated PR list includes experiments disabled in the release.
+    # Leave English highlights to the editor of the sync PR.
     zh_bullets = fetch_changelog_bullets(version) if release is not None and not zh_path.exists() else []
     if not zh_bullets:
         zh_bullets = [f"- 发布 {version} 版本更新，完整变更请查看 GitHub 发布说明。"]
@@ -206,10 +224,9 @@ def scaffold_guides(version: str, release: dict | None, dry_run: bool) -> bool:
         f'description: "Changes and downloads for Arcnix {version}."\n'
         f"order: {order}\n"
         f"---\n\n"
-        f"## Release highlights\n\n"
-        + "\n".join(en_bullets)
-        + f"\n\n[Download Arcnix {version}](/downloads/) · "
-        f"[Full release notes on GitHub](https://github.com/{UPSTREAM_REPO}/releases/tag/{tag})\n"
+        "## Release highlights\n\n"
+        "Choose the package for your operating system and processor under **Assets**.\n\n"
+        f"[Download Arcnix {version} and view release notes on GitHub]({release_url})\n"
     )
 
     zh_doc = (
@@ -220,8 +237,7 @@ def scaffold_guides(version: str, release: dict | None, dry_run: bool) -> bool:
         f"---\n\n"
         f"## 更新要点\n\n"
         + "\n".join(zh_bullets)
-        + f"\n\n[下载阿牛桌面 {version}](/zh-cn/downloads/) · "
-        f"[在 GitHub 查看完整发布说明](https://github.com/{UPSTREAM_REPO}/releases/tag/{tag})\n"
+        + f"\n\n[在 GitHub 下载阿牛桌面 {version} 并查看发布说明]({release_url})\n"
     )
 
     if not dry_run:
@@ -254,6 +270,9 @@ def main() -> int:
             raise SystemExit("--skip-remote-check requires --version")
         version = parse_version(args.version)
         release = None
+        if current_version == version:
+            # Checks and translation repairs must satisfy the built site's download contract.
+            download_names(current)
     else:
         release = fetch_release(args.version)
         if release.get("draft") or release.get("prerelease"):
@@ -297,6 +316,13 @@ def main() -> int:
     if current_version and tuple(map(int, current_version.split("."))) > tuple(map(int, version.split("."))):
         print(f"Website is already on a newer release (v{current_version}).")
         return 0
+
+    if args.skip_remote_check and not legacy_release(version):
+        # Never reuse the previous version's manifest or create notes for an unusable release.
+        manifest = current.get("manifest")
+        if not isinstance(manifest, dict) or manifest.get("version") != version:
+            raise SystemExit(f"Run without --skip-remote-check to fetch the manifest for v{version}.")
+        validate_manifest(manifest, version)
 
     scaffolded = scaffold_guides(version, release, dry_run=args.dry_run)
     # Curated labels and heading anchors belong only to their original release.
