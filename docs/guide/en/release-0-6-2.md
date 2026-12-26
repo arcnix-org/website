@@ -14,4 +14,4 @@ order: 23
 
 - Fixed desktop settings synchronization on macOS SSH servers by removing GNU tool assumptions and normalizing BSD byte-length formatting while keeping file locking, atomic writes, and version-conflict checks.
 
-[Download Arcnix 0.6.2](/downloads/) · [Full release notes on GitHub](https://github.com/arcnix-org/arcnix/releases/tag/v0.6.2)
+[Download Arcnix 0.6.2 and read the release notes on GitHub](https://github.com/arcnix-org/arcnix/releases/tag/v0.6.2)

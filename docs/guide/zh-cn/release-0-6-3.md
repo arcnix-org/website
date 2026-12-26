@@ -13,4 +13,4 @@ order: 24
 
 - 导入预览会标出「完全重复」和「同地址」的条目。完全重复的配置不可勾选。同地址的其他登录配置仍然显示，默认排除，取消勾选「排除同地址条目」后即可选择导入。
 
-[下载阿牛桌面 0.6.3](/zh-cn/downloads/) · [在 GitHub 查看完整发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.6.3)
+[在 GitHub 下载阿牛桌面 0.6.3 并查看发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.6.3)

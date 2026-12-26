@@ -28,4 +28,4 @@ Windows 默认配置文件位于 `%APPDATA%\Arcnix\config.json`。新旧配置�
 
 如果已安装首批 0.3.13，请重新下载安装程序并覆盖安装。两次发布的版本号相同，应用内更新不会提示升级。使用便携版时，请退出阿牛桌面，再用新 ZIP 中的 `arcnix.exe` 替换原文件。
 
-[下载阿牛桌面 0.3.13](/zh-cn/downloads/) · [在 GitHub 查看完整更新记录](https://github.com/arcnix-org/arcnix/blob/v0.3.13/CHANGELOG.md)
+[下载阿牛桌面 0.3.13](https://github.com/arcnix-org/arcnix/releases/tag/v0.3.13) · [在 GitHub 查看完整更新记录](https://github.com/arcnix-org/arcnix/blob/v0.3.13/CHANGELOG.md)

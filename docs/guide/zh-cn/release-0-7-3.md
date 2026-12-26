@@ -11,4 +11,4 @@ order: 28
 - 调整侧栏中的备份图标，方便区分备份与更新。
 - 加入 Copilot 运行时的启动、通信、恢复和数据脱敏逻辑。
 
-[下载阿牛桌面 0.7.3](/zh-cn/downloads/) · [在 GitHub 查看完整发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.7.3)
+[在 GitHub 下载阿牛桌面 0.7.3 并查看发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.7.3)

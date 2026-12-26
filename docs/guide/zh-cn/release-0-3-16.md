@@ -6,7 +6,7 @@ order: 16
 
 ## Windows 更新
 
-如果旧版点击「重启并安装」后提示安装目录不可写，请手动运行一次 [0.3.16 Windows 安装器](/zh-cn/downloads/#windows)，覆盖现有安装。已有服务器和设置会保留。
+如果旧版点击「重启并安装」后提示安装目录不可写，请从[阿牛桌面 0.3.16 发布页](https://github.com/arcnix-org/arcnix/releases/tag/v0.3.16)下载 Windows 安装器，手动运行一次，覆盖现有安装。已有服务器和设置会保留。
 
 从 0.3.16 开始，阿牛桌面会在下载前检查安装目录的写入权限。安装在 Program Files 等受保护目录时，会自动选择并校验官方安装器。点击「重启并安装」后，按 Windows 提示授权即可。如果取消安装，原版本会重新打开。
 
@@ -14,4 +14,4 @@ order: 16
 
 更新弹窗和设置页里的「取消下载」现在按文字宽度显示。「立即检查」也采用相同布局，进度条继续占满可用宽度。
 
-[下载阿牛桌面 0.3.16](/zh-cn/downloads/) · [在 GitHub 查看完整更新记录](https://github.com/arcnix-org/arcnix/blob/v0.3.16/CHANGELOG.md)
+[在 GitHub 查看完整更新记录](https://github.com/arcnix-org/arcnix/blob/v0.3.16/CHANGELOG.md)

@@ -14,4 +14,4 @@ order: 23
 
 - 修复 macOS 远程桌面设置同步依赖 GNU 工具及文件长度格式不兼容的问题，同时保留文件锁、原子写入和版本冲突校验。
 
-[下载阿牛桌面 0.6.2](/zh-cn/downloads/) · [在 GitHub 查看完整发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.6.2)
+[在 GitHub 下载阿牛桌面 0.6.2 并查看发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.6.2)

@@ -15,28 +15,44 @@ const Content = rendered?.Content;
 const groups = [
   { title: t('Getting started','开始使用'), items: topics.filter(item => ['install','quick-start'].includes(item.slug)) },
   { title: t('Using Arcnix','操作指南'), items: topics.filter(item => !['install','quick-start'].includes(item.slug) && !item.slug.startsWith('release-')) },
-  { title: t('Release notes','版本更新'), items: topics.filter(item => item.slug.startsWith('release-')).reverse() },
+  { id: 'releases', title: t('Release notes','版本更新'), items: topics.filter(item => item.slug.startsWith('release-')).reverse() },
 ];
+const sidebar = groups.map(group => group.id === 'releases'
+  ? { ...group, items: group.items.filter((item, index) => index < 5 || item.slug === slug) }
+  : group);
 ---
 <SiteLayout locale={locale} title={title} description={description} bodyClass="guide-shell">
   <div class:list={['wrap', article ? 'doc-layout' : 'doc-index']}>
     {article && <aside>
-      <details class="doc-mobile-nav"><summary>{t('Browse guides','文档目录')}</summary><nav aria-label={docs}>
-        <a href={guidePath(locale)}>{t('All guides','全部文档')}</a>
-        {groups.map(group => <div><strong>{group.title}</strong>{group.items.map(item =>
-          <a href={guidePath(locale,item.slug)} aria-current={slug === item.slug ? 'page' : undefined}>{item.title}</a>)}</div>)}
-      </nav></details>
-      <nav class="doc-sidebar" aria-label={docs}><a class="doc-overview" href={guidePath(locale)}>{t('All guides','文档目录')}</a>
-        {groups.map(group => <div><strong>{group.title}</strong>{group.items.map(item =>
-          <a href={guidePath(locale,item.slug)} aria-current={slug === item.slug ? 'page' : undefined}>{item.title}</a>)}</div>)}
-      </nav>
+      <details class="doc-navigation" open>
+        <summary>{t('Browse guides','文档目录')}</summary>
+        <nav class="doc-sidebar" aria-label={docs}>
+          <a class="doc-overview" href={guidePath(locale)}>{t('All guides','全部文档')}</a>
+          {sidebar.map(group => <div>
+            <strong>{group.title}</strong>
+            {group.items.map(item =>
+              <a href={guidePath(locale,item.slug)} aria-current={slug === item.slug ? 'page' : undefined}>{item.title}</a>)}
+            {group.id === 'releases' && <a class="doc-overview" href={guidePath(locale) + '#releases'}>{t('All releases','全部版本')}</a>}
+          </div>)}
+        </nav>
+      </details>
     </aside>}
     <article>
       <h1>{title}</h1><p class="doc-lead">{description}</p>
-      {Content ? <div class="doc-text"><Content /></div> : groups.map(group => <section class="doc-group">
+      {Content ? <div class="doc-text"><Content /></div> : groups.map(group => <section class="doc-group" id={group.id}>
         <h2>{group.title}</h2><div class="doc-topics">{group.items.map(item => <a href={guidePath(locale,item.slug)}>
           <h3>{item.title}</h3><p>{item.description}</p>
         </a>)}</div></section>)}
     </article>
   </div>
 </SiteLayout>
+
+<script>
+  const navigation = document.querySelector<HTMLDetailsElement>('.doc-navigation');
+  if (navigation) {
+    const narrow = matchMedia('(max-width: 46.25em)');
+    const update = () => { navigation.open = !narrow.matches; };
+    update();
+    narrow.addEventListener('change', update);
+  }
+</script>

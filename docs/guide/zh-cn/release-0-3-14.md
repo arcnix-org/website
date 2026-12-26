@@ -20,4 +20,4 @@ Windows 安装包包含全用户安装后无法从 Program Files 启动的修复
 
 桌面 WebView 宿主同时升级至 Wry 0.58.2。下载页提供 Windows x64、macOS Apple Silicon 和 Intel、Linux x64 和 ARM64 安装包，以及 SHA-256 校验文件。
 
-[下载阿牛桌面 0.3.14](/zh-cn/downloads/) · [在 GitHub 查看完整更新记录](https://github.com/arcnix-org/arcnix/blob/v0.3.14/CHANGELOG.md)
+[下载阿牛桌面 0.3.14](https://github.com/arcnix-org/arcnix/releases/tag/v0.3.14) · [在 GitHub 查看完整更新记录](https://github.com/arcnix-org/arcnix/blob/v0.3.14/CHANGELOG.md)

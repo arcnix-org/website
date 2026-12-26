@@ -14,4 +14,4 @@ order: 20
 - The built-in browser can download files to your computer’s Downloads folder. Starting a download no longer triggers a false SSH tunnel error.
 - Use the toolbar in the upload or download details for the selected server to pause or resume eligible transfers, retry failed items or clear completed entries.
 
-[Download Arcnix 0.5.0](/downloads/) · [Full release notes on GitHub](https://github.com/arcnix-org/arcnix/releases/tag/v0.5.0)
+[Download Arcnix 0.5.0 and read the release notes on GitHub](https://github.com/arcnix-org/arcnix/releases/tag/v0.5.0)

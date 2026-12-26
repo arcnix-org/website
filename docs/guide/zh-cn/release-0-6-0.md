@@ -16,4 +16,4 @@ order: 21
 - Linux 服务器支持查看进程详情、复制命令行、打开工作目录，以及正常结束或强制结束进程。结束操作需要 Python 3.9+ 和 Linux pidfd 支持；发送信号前会重新核对进程身份，并保护 SSH 会话。
 - 内置浏览器可在核对指纹后，临时信任指定主机的指定证书。例外在关闭 Arcnix 后失效。
 
-[下载阿牛桌面 0.6.0](/zh-cn/downloads/) · [在 GitHub 查看完整发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.6.0)
+[在 GitHub 下载阿牛桌面 0.6.0 并查看发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.6.0)

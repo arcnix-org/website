@@ -28,4 +28,4 @@ The revised Windows build fixes startup after an all-users installation. Each us
 
 If you installed the first 0.3.13 build, download the installer again and run it over your existing installation. The version number is the same, so the in-app updater will not offer it. For a portable installation, close Arcnix and replace `arcnix.exe` with the copy from the new ZIP.
 
-[Download Arcnix 0.3.13](/downloads/) · [Full changelog on GitHub](https://github.com/arcnix-org/arcnix/blob/v0.3.13/CHANGELOG.md)
+[Download Arcnix 0.3.13](https://github.com/arcnix-org/arcnix/releases/tag/v0.3.13) · [Full changelog on GitHub](https://github.com/arcnix-org/arcnix/blob/v0.3.13/CHANGELOG.md)

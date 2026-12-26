@@ -12,4 +12,4 @@ Earlier versions could show “The last update could not be completed” after a
 
 Pop-up menus now have a fallback on versions of WebKit that lack native HTML popover support.
 
-[Download Arcnix 0.3.17](/downloads/) · [Full changelog](https://github.com/arcnix-org/arcnix/blob/v0.3.17/CHANGELOG.md)
+[Download Arcnix 0.3.17](https://github.com/arcnix-org/arcnix/releases/tag/v0.3.17) · [Full changelog](https://github.com/arcnix-org/arcnix/blob/v0.3.17/CHANGELOG.md)

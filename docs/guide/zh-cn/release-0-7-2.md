@@ -11,4 +11,4 @@ order: 27
 - 修复桌面“打开方式”子菜单的键盘导航问题。
 - 更新 Syntra 文档引擎及导出功能。
 
-[下载阿牛桌面 0.7.2](/zh-cn/downloads/) · [在 GitHub 查看完整发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.7.2)
+[在 GitHub 下载阿牛桌面 0.7.2 并查看发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.7.2)

@@ -16,4 +16,4 @@ Describe a task to generate a command, or select terminal text to explain it. In
 - On Linux servers, inspect process details, copy the command line, open the working folder, or end a process with SIGTERM or SIGKILL. Ending requires Python 3.9+ and Linux pidfd support; process identity is rechecked and SSH sessions are protected.
 - The built-in browser can temporarily trust one certificate for one host after you inspect its fingerprint. Exceptions last until Arcnix closes.
 
-[Download Arcnix 0.6.0](/downloads/) · [Full release notes on GitHub](https://github.com/arcnix-org/arcnix/releases/tag/v0.6.0)
+[Download Arcnix 0.6.0 and read the release notes on GitHub](https://github.com/arcnix-org/arcnix/releases/tag/v0.6.0)

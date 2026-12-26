@@ -12,4 +12,4 @@ order: 17
 
 在尚未支持原生 HTML 弹出层的 macOS 13 WebKit 上，弹出菜单现在有了兼容实现。
 
-[下载阿牛桌面 0.3.17](/zh-cn/downloads/) · [查看完整更新记录](https://github.com/arcnix-org/arcnix/blob/v0.3.17/CHANGELOG.md)
+[下载阿牛桌面 0.3.17](https://github.com/arcnix-org/arcnix/releases/tag/v0.3.17) · [查看完整更新记录](https://github.com/arcnix-org/arcnix/blob/v0.3.17/CHANGELOG.md)
