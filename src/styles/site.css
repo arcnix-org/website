@@ -27,9 +27,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--lime); outline-
 .skip { position: absolute; top: -10rem; z-index: 2; padding: 1rem; background: var(--bg); }
 .skip:focus { top: .5rem; left: .5rem; }
 header, footer { background: #101415; }
-header { border-bottom: 1px solid var(--line); }
+header { container-type: inline-size; border-bottom: 1px solid var(--line); }
 .bar, nav, .nav-tools, .git, .language, .brand, .actions, .button, footer .bar > div { display: flex; align-items: center; }
-.bar { min-height: 3.8rem; gap: 2.5rem; }
+.bar { min-height: 3.8rem; gap: 2.5rem; flex-wrap: wrap; }
+header nav { flex-wrap: wrap; }
 .brand { font-weight: 710; font-size: 1.25rem; letter-spacing: -.045em; gap: .5rem; }
 header .brand img { width: 1.75rem; height: 1.75rem; }
 nav { gap: 1.8rem; }
@@ -117,8 +118,21 @@ footer .brand { font-size: 1.15rem; }
 footer .bar > div { gap: 1.25rem; }
 .hero:lang(zh-CN) h1 { line-height: 1.23; letter-spacing: -.025em; }
 :lang(zh-CN) h2 { letter-spacing: -.015em; }
+@container (max-width: 56em) {
+  header .bar { gap: .6rem 1.1rem; }
+  header nav { gap: .85rem; }
+}
+@container (max-width: 46em) {
+  header .bar { padding-block: .8rem; }
+  header nav { order: 3; width: 100%; padding-top: .65rem; }
+  .nav-tools { gap: .85rem; }
+}
+@container (max-width: 24em) {
+  .nav-tools .git span { display: none; }
+}
+
 @media (max-width: 900px) {
-  .bar { gap: 1.6rem; }
+  footer .bar { gap: 1.6rem; }
   .platform { padding: .9rem; }
   .platform-download { gap: .45rem; padding-inline: .55rem; }
   .viewer { gap: 1.2rem; }
@@ -130,9 +144,6 @@ footer .bar > div { gap: 1.25rem; }
 }
 @media (max-width: 680px) {
   .wrap { width: calc(100% - 2rem); }
-  .bar { flex-wrap: wrap; gap: .3rem 1rem; padding-block: .8rem; }
-  header nav { order: 3; width: 100%; gap: .6rem 1.15rem; padding-top: .65rem; flex-wrap: wrap; }
-  .nav-tools { gap: .85rem; }
   .actions { margin-top: 1.4rem; }
 
   .viewer, .download-grid { grid-template-columns: 1fr; }
@@ -145,10 +156,9 @@ footer .bar > div { gap: 1.25rem; }
   .workspace .switch.selected { border-color: #6d957e; }
   .mobile-detail { display: block; font-size: .95rem; padding: .6rem .2rem .1rem; }
   .button { font-size: .9rem; }
-  footer .bar { padding-block: 1.25rem; }
+  footer .bar { gap: .3rem 1rem; padding-block: 1.25rem; }
 }
 @media (max-width: 370px) {
-  .nav-tools .git span { display: none; }
   .actions { gap: .4rem; }
   .button { padding-inline: .7rem; }
 }
@@ -194,7 +204,7 @@ h1 { font-size:clamp(2.2rem, 4.5vw, 3.7rem); line-height:1.1; font-weight:620; l
 .film-notes li { display:grid; grid-template-columns:3rem 1fr; gap:.4rem; padding:.5rem 0; border-bottom:1px solid var(--line); line-height:1.45; font-size:.93rem; }
 .film-notes .cue-time { font:.85rem/1.65 var(--mono); color:var(--soft); }
 .film-notes a { display:block; margin-top:.6rem; }
-@media(max-width:850px) { .film-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } header .bar { gap:1.1rem; } header nav { gap:.85rem; } }
+@media(max-width:850px) { .film-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:740px) {
   .directory, .operations-grid, .film-layout { grid-template-columns:1fr; }
   .directory a, .directory a:first-child { padding:1.1rem 0; border:0; }

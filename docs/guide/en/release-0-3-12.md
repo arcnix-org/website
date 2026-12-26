@@ -16,4 +16,4 @@ The terminal now forwards **Ctrl+/** as **Ctrl+_**, allowing applications such a
 
 You can manually check for, download and install Arcnix updates even when your configuration is read-only. Automatic downloads and installation when idle remain disabled, and updating does not write to the read-only configuration.
 
-[Download Arcnix 0.3.12](/downloads/) · [Full changelog on GitHub](https://github.com/arcnix-org/arcnix/blob/v0.3.12/CHANGELOG.md)
+[Download Arcnix 0.3.12](https://github.com/arcnix-org/arcnix/releases/tag/v0.3.12) · [Full changelog on GitHub](https://github.com/arcnix-org/arcnix/blob/v0.3.12/CHANGELOG.md)

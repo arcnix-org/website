@@ -20,4 +20,4 @@ If an early 0.3.13 installation will not open, download the **0.3.14 installer**
 
 The desktop WebView host also updates to Wry 0.58.2. Downloads include Windows x64, macOS Apple Silicon and Intel, and Linux x64 and ARM64 packages, with SHA-256 checksums.
 
-[Download Arcnix 0.3.14](/downloads/) · [Full changelog on GitHub](https://github.com/arcnix-org/arcnix/blob/v0.3.14/CHANGELOG.md)
+[Download Arcnix 0.3.14](https://github.com/arcnix-org/arcnix/releases/tag/v0.3.14) · [Full changelog on GitHub](https://github.com/arcnix-org/arcnix/blob/v0.3.14/CHANGELOG.md)

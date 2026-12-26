@@ -10,4 +10,4 @@ order: 18
 
 现在，旧目录无法打开时，阿牛桌面会依次尝试服务器默认目录、上次使用的全局目录、用户主目录和当前工作目录。成功读取目录内容后，会记住新位置，下次打开时继续使用。
 
-[下载阿牛桌面 0.3.18](/zh-cn/downloads/) · [查看完整更新记录](https://github.com/arcnix-org/arcnix/blob/v0.3.18/CHANGELOG.md)
+[下载阿牛桌面 0.3.18](https://github.com/arcnix-org/arcnix/releases/tag/v0.3.18) · [查看完整更新记录](https://github.com/arcnix-org/arcnix/blob/v0.3.18/CHANGELOG.md)

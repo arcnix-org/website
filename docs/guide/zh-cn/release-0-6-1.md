@@ -9,4 +9,4 @@ order: 22
 - 修复 Windows 桌面在 ResizeObserver 通知及 WebView 宿主短暂阻塞时可能无提示退出的问题。
 - 新增崩溃和致命错误报告，保存诊断信息并显示错误提示，便于排查启动失败和意外退出。
 
-[下载阿牛桌面 0.6.1](/zh-cn/downloads/) · [在 GitHub 查看完整发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.6.1)
+[在 GitHub 下载阿牛桌面 0.6.1 并查看发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.6.1)

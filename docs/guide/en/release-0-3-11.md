@@ -22,4 +22,4 @@ In **Settings → Logging**, **Session activity** shows recent connections, tran
 
 The file manager adds a parent-folder button and wraps long filenames in icon view. The terminal accepts input method text. This release also includes fixes for blank Linux desktop windows, the dark-theme file-size checkbox, and Docker image update detection. Source builds now use Rust 1.100.0.
 
-[Download Arcnix 0.3.11](/downloads/) · [Full changelog on GitHub](https://github.com/arcnix-org/arcnix/blob/v0.3.11/CHANGELOG.md)
+[Download Arcnix 0.3.11](https://github.com/arcnix-org/arcnix/releases/tag/v0.3.11) · [Full changelog on GitHub](https://github.com/arcnix-org/arcnix/blob/v0.3.11/CHANGELOG.md)

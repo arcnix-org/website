@@ -14,4 +14,4 @@ Use **New tab position** to open new tabs at the end of the tab bar or immediate
 
 Choose **Arcnix** or **Solarized**, then select a light or dark scheme or follow the system theme. Text and selection colors now provide more contrast, including for PowerShell parameters such as `--version` on a dark background.
 
-[Download Arcnix 0.3.15](/downloads/) · [Full changelog on GitHub](https://github.com/arcnix-org/arcnix/blob/v0.3.15/CHANGELOG.md)
+[Download Arcnix 0.3.15](https://github.com/arcnix-org/arcnix/releases/tag/v0.3.15) · [Full changelog on GitHub](https://github.com/arcnix-org/arcnix/blob/v0.3.15/CHANGELOG.md)

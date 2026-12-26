@@ -16,4 +16,4 @@ order: 19
 - Resizing the desktop adjusts windows separately along each axis. Expanding it reveals hidden content first. Shrinking it uses up empty space before reducing the visible part of a window.
 - You can switch servers in the sidebar while upload or download details are open. Each server keeps its own details. The panel can grow to 80% of the desktop’s width and 80% of its height.
 
-[Download Arcnix 0.4.1](/downloads/) · [Full release notes on GitHub](https://github.com/arcnix-org/arcnix/releases/tag/v0.4.1)
+[Download Arcnix 0.4.1 and read the release notes on GitHub](https://github.com/arcnix-org/arcnix/releases/tag/v0.4.1)

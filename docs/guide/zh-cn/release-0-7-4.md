@@ -11,4 +11,4 @@ order: 29
 - 加入从指定版本的软件包安装 Copilot 运行时的逻辑。
 - 将 Glory 和 Sapid 更新至 crates.io 的 0.13.1 版本。
 
-[下载阿牛桌面 0.7.4](/zh-cn/downloads/) · [在 GitHub 查看完整发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.7.4)
+[在 GitHub 下载阿牛桌面 0.7.4 并查看发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.7.4)

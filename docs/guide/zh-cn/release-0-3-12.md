@@ -16,4 +16,4 @@ order: 11
 
 配置处于只读模式时，仍可手动检查、下载和安装阿牛桌面更新。自动下载和空闲安装保持停用，更新过程不会写入只读配置。
 
-[下载阿牛桌面 0.3.12](/zh-cn/downloads/) · [在 GitHub 查看完整更新记录](https://github.com/arcnix-org/arcnix/blob/v0.3.12/CHANGELOG.md)
+[下载阿牛桌面 0.3.12](https://github.com/arcnix-org/arcnix/releases/tag/v0.3.12) · [在 GitHub 查看完整更新记录](https://github.com/arcnix-org/arcnix/blob/v0.3.12/CHANGELOG.md)

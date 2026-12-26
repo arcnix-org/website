@@ -8,4 +8,4 @@ order: 25
 
 - Fix Windows Explorer drops for single and multiple remote files by @chrislearn in https://github.com/arcnix-org/arcnix/pull/141
 
-[Download Arcnix 0.6.5](/downloads/) · [Full release notes on GitHub](https://github.com/arcnix-org/arcnix/releases/tag/v0.6.5)
+[Download Arcnix 0.6.5 and read the release notes on GitHub](https://github.com/arcnix-org/arcnix/releases/tag/v0.6.5)

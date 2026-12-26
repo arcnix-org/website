@@ -13,4 +13,4 @@ order: 24
 
 - The preview labels exact matches and keeps them disabled. Other login configurations for the same address stay visible and are excluded by default. Clear **Exclude same-address entries** to enable them for import.
 
-[Download Arcnix 0.6.3](/downloads/) · [Full release notes on GitHub](https://github.com/arcnix-org/arcnix/releases/tag/v0.6.3)
+[Download Arcnix 0.6.3 and read the release notes on GitHub](https://github.com/arcnix-org/arcnix/releases/tag/v0.6.3)

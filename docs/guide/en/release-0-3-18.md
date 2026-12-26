@@ -10,4 +10,4 @@ If you deleted the portable folder and installed Arcnix elsewhere, opening a ser
 
 Arcnix now tries the server’s default local folder, then the last global folder, your home folder and the current working directory. Once it opens a folder and reads its contents, it remembers that location for the next session.
 
-[Download Arcnix 0.3.18](/downloads/) · [Full changelog](https://github.com/arcnix-org/arcnix/blob/v0.3.18/CHANGELOG.md)
+[Download Arcnix 0.3.18](https://github.com/arcnix-org/arcnix/releases/tag/v0.3.18) · [Full changelog](https://github.com/arcnix-org/arcnix/blob/v0.3.18/CHANGELOG.md)

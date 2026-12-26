@@ -17,4 +17,4 @@ order: 26
 - Scope password authentication assertions to the current fixture run by @alan0x in https://github.com/arcnix-org/arcnix/pull/240
 - Fix the Open with submenu crash on desktop files by @alan0x in https://github.com/arcnix-org/arcnix/pull/244
 
-[Download Arcnix 0.7.1](/downloads/) · [Full release notes on GitHub](https://github.com/arcnix-org/arcnix/releases/tag/v0.7.1)
+[Download Arcnix 0.7.1 and read the release notes on GitHub](https://github.com/arcnix-org/arcnix/releases/tag/v0.7.1)

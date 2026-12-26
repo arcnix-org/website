@@ -11,4 +11,4 @@ order: 26
 - 切换服务器后，终端助手的回复会回到发起请求的会话。读取截断的 Zsh 和 PowerShell 历史记录时，跳过不完整的多行命令。
 - 同步桌面设置时，快捷键冲突不再导致其他独立修改丢失。软件更新窗口中的下载操作保持在同一行。
 
-[下载阿牛桌面 0.7.1](/zh-cn/downloads/) · [在 GitHub 查看完整发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.7.1)
+[在 GitHub 下载阿牛桌面 0.7.1 并查看发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.7.1)

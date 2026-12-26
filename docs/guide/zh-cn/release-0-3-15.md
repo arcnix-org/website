@@ -14,4 +14,4 @@ order: 15
 
 终端提供 **Arcnix** 和 **Solarized** 两套调色板，可搭配浅色、深色或跟随系统的主题。普通文字和选区的对比度均已提高，PowerShell 的 `--version` 等参数在深色背景下也能清晰显示。
 
-[下载阿牛桌面 0.3.15](/zh-cn/downloads/) · [在 GitHub 查看完整更新记录](https://github.com/arcnix-org/arcnix/blob/v0.3.15/CHANGELOG.md)
+[下载阿牛桌面 0.3.15](https://github.com/arcnix-org/arcnix/releases/tag/v0.3.15) · [在 GitHub 查看完整更新记录](https://github.com/arcnix-org/arcnix/blob/v0.3.15/CHANGELOG.md)

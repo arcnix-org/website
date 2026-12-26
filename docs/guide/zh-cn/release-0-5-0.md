@@ -14,4 +14,4 @@ order: 20
 - 内置浏览器可以将文件保存到本机的「下载」文件夹。修复了开始下载时误报 SSH 隧道错误的问题。
 - 当前服务器的上传或下载详情工具栏支持批量暂停或继续传输、重试失败项和清除已完成记录。
 
-[下载阿牛桌面 0.5.0](/zh-cn/downloads/) · [在 GitHub 查看完整发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.5.0)
+[在 GitHub 下载阿牛桌面 0.5.0 并查看发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.5.0)

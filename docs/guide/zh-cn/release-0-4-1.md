@@ -16,4 +16,4 @@ order: 19
 - 调整桌面大小时，横纵两个方向分别计算。放大时优先露出原先隐藏的内容，缩小时优先收掉空白，尽量保留已经可见的部分。
 - 打开上传或下载详情后，仍可在左侧切换服务器。每台服务器保留自己的详情窗口，其宽、高上限分别为右侧桌面宽、高的 80%。
 
-[下载阿牛桌面 0.4.1](/zh-cn/downloads/) · [在 GitHub 查看完整发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.4.1)
+[在 GitHub 下载阿牛桌面 0.4.1 并查看发布说明](https://github.com/arcnix-org/arcnix/releases/tag/v0.4.1)
