@@ -172,6 +172,17 @@ def validate_manifest(manifest: dict, version: str) -> set[str]:
     return names
 
 
+def download_names(release: dict) -> set[str]:
+    version = release.get("version")
+    if not isinstance(version, str) or not SEMVER_RE.fullmatch(version):
+        raise SystemExit("Invalid release version in src/data/release.json")
+    if "manifest" in release:
+        return validate_manifest(release["manifest"], version)
+    if legacy_release(version):
+        return {f"arcnix-v{version}-{suffix}" for suffix in EXPECTED_ASSET_SUFFIXES}
+    raise SystemExit(f"Missing release manifest for v{version}")
+
+
 def guide_order(en_path: Path, zh_path: Path) -> int:
     # A repaired translation should appear in the same position as its peer.
     for path in (en_path, zh_path):
@@ -213,6 +224,7 @@ def scaffold_guides(version: str, release: dict | None, dry_run: bool) -> bool:
         f'description: "Changes and downloads for Arcnix {version}."\n'
         f"order: {order}\n"
         f"---\n\n"
+        "## Release highlights\n\n"
         "Choose the package for your operating system and processor under **Assets**.\n\n"
         f"[Download Arcnix {version} and view release notes on GitHub]({release_url})\n"
     )
@@ -258,6 +270,9 @@ def main() -> int:
             raise SystemExit("--skip-remote-check requires --version")
         version = parse_version(args.version)
         release = None
+        if current_version == version:
+            # Checks and translation repairs must satisfy the built site's download contract.
+            download_names(current)
     else:
         release = fetch_release(args.version)
         if release.get("draft") or release.get("prerelease"):
@@ -301,6 +316,13 @@ def main() -> int:
     if current_version and tuple(map(int, current_version.split("."))) > tuple(map(int, version.split("."))):
         print(f"Website is already on a newer release (v{current_version}).")
         return 0
+
+    if args.skip_remote_check and not legacy_release(version):
+        # Never reuse the previous version's manifest or create notes for an unusable release.
+        manifest = current.get("manifest")
+        if not isinstance(manifest, dict) or manifest.get("version") != version:
+            raise SystemExit(f"Run without --skip-remote-check to fetch the manifest for v{version}.")
+        validate_manifest(manifest, version)
 
     scaffolded = scaffold_guides(version, release, dry_run=args.dry_run)
     # Curated labels and heading anchors belong only to their original release.

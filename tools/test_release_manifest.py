@@ -47,6 +47,34 @@ class ManifestTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(SystemExit):
                 self.verified(self.manifest | change)
 
+    def test_offline_sync_and_checks_require_a_matching_manifest_before_writing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            data = root / "release.json"
+            with patch.multiple(sync, RELEASE_DATA=data, EN_GUIDES=root / "en", ZH_GUIDES=root / "zh-cn"):
+                sync.EN_GUIDES.mkdir()
+                sync.ZH_GUIDES.mkdir()
+                current = dict(version="1.2.3", highlights=["curated"])
+                argv = ["sync_release.py", "--skip-remote-check", "--version", "1.2.3"]
+                for guide in sync.guide_paths("1.2.3"):
+                    guide.write_text("## Existing notes")
+                for metadata in (current, current | {"manifest": self.manifest | {"packages": []}}):
+                    data.write_text(json.dumps(metadata))
+                    for args in ([], ["--check"]):
+                        with patch.object(sys, "argv", argv + args), self.assertRaises(SystemExit):
+                            sync.main()
+                    self.assertEqual(json.loads(data.read_bytes()), metadata)
+                valid = current | {"manifest": self.manifest}
+                data.write_text(json.dumps(valid))
+                with patch.object(sys, "argv", argv + ["--check"]):
+                    self.assertEqual(sync.main(), 0)
+                for metadata in (current, valid):
+                    data.write_text(json.dumps(metadata))
+                    with patch.object(sys, "argv", argv[:-1] + ["1.2.4"]), self.assertRaises(SystemExit):
+                        sync.main()
+                    self.assertEqual(json.loads(data.read_bytes()), metadata)
+                    self.assertFalse(any(path.exists() for path in sync.guide_paths("1.2.4")))
+
     def test_backfill_once_preserving_editorial_data_and_reject_replacement(self):
         with tempfile.TemporaryDirectory() as folder:
             data = Path(folder) / "release.json"

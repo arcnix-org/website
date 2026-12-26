@@ -38,16 +38,8 @@ class Page(HTMLParser):
 
 
 def check_downloads(release, pages):
-    version = release.get("version")
-    if not isinstance(version, str) or not sync.SEMVER_RE.fullmatch(version):
-        raise SystemExit("Invalid release version in src/data/release.json")
-    if "manifest" in release:
-        names = sync.validate_manifest(release["manifest"], version)
-    elif sync.legacy_release(version):
-        names = {f"arcnix-v{version}-{suffix}" for suffix in sync.EXPECTED_ASSET_SUFFIXES}
-    else:
-        raise SystemExit(f"Missing release manifest for v{version}")
-
+    names = sync.download_names(release)
+    version = release["version"]
     base = f"https://github.com/{sync.UPSTREAM_REPO}/releases/download/v{version}/"
     expected = Counter(base + name for name in names | {"SHA256SUMS"})
     for path in ("/downloads/", "/zh-cn/downloads/"):
