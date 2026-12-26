@@ -164,12 +164,39 @@ def validate_manifest(manifest: dict, version: str) -> set[str]:
                 or not re.fullmatch("[a-z0-9_-]+", item.get("target", ""))
                 or (platform, kind) in seen or name in names):
             raise SystemExit(f"Invalid or duplicate manifest package: {name}")
+        if "features" in item:
+            features = item["features"]
+            if (not isinstance(features, list)
+                    or not all(isinstance(f, str) and re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.+-]*", f)
+                               for f in features)
+                    or len(features) != len(set(features))):
+                raise SystemExit(f"Invalid build features for {name}")
         names.add(name)
         seen.add((platform, kind))
     required = {(row["platform"], row["kind"]) for row in LEGACY}
     if not required <= seen:
         raise SystemExit(f"Release {tag} manifest is incomplete.")
     return names
+
+
+def build_summary(manifest: dict) -> str:
+    """Show the flags on verified packages without inferring product claims."""
+    version, commit = manifest["version"], manifest["commit"]
+    matrix = f"https://github.com/{UPSTREAM_REPO}/blob/{commit}/tools/release_targets.py"
+    lines = [
+        f"### Arcnix v{version} build features", "",
+        "Check both translations against the packages below. "
+        f"For unreported features, consult the [build matrix at the recorded commit]({matrix}) if available.", "",
+        "| Platform | Package | Optional build features |", "|---|---|---|",
+    ]
+    for package in manifest["packages"]:
+        features = package.get("features")
+        if features is None:
+            flags = "Not reported"
+        else:
+            flags = ", ".join(f"`{f}`" for f in features) or "None selected"
+        lines.append(f"| `{package['platform']}` | `{package['kind']}` | {flags} |")
+    return "\n".join(lines) + "\n"
 
 
 def download_names(release: dict) -> set[str]:
@@ -253,7 +280,7 @@ def save_release(data: dict) -> None:
                             encoding="utf-8", newline="\n")
 
 
-def main() -> int:
+def main(*, summary_path: str | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", help="Target stable version (e.g. 0.6.2 or v0.6.2). Defaults to latest GitHub release.")
     parser.add_argument("--check", action="store_true", help="Verify src/data/release.json matches the latest upstream stable release.")
@@ -282,6 +309,13 @@ def main() -> int:
         manifest = verify_assets(release, version)
         if current_version == version and current.get("manifest") and current["manifest"] != manifest:
             raise SystemExit(f"Published manifest changed for existing release v{version}.")
+
+    if manifest:
+        summary = build_summary(manifest)
+        print(summary)
+        if summary_path and not args.dry_run:
+            with open(summary_path, "a", encoding="utf-8") as stream:
+                stream.write(summary)
 
     if args.check:
         if current_version != version:
@@ -337,4 +371,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(summary_path=os.environ.get("GITHUB_STEP_SUMMARY")))
