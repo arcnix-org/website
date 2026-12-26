@@ -48,11 +48,15 @@ class TranslationRepairTests(unittest.TestCase):
     def test_verified_event_can_rebuild_both_missing_notes(self):
         with (
             patch.object(sys, "argv", ["sync_release.py"]),
-            patch.object(sync, "fetch_release", return_value={"tag_name": "v1.2.3", "body": "- Release item"}),
+            patch.object(sync, "fetch_release", return_value={"tag_name": "v1.2.3", "body": "- Enable experimental Windows commands"}),
             patch.object(sync, "verify_assets", return_value=None) as verify,
             patch.object(sync, "fetch_changelog_bullets", return_value=["- 更新说明"]),
         ):
             self.assertEqual(sync.main(), 0)
             verify.assert_called_once()
-        self.assertIn("- Release item", self.en.read_text(encoding="utf-8"))
+        self.assertNotIn("experimental Windows commands", self.en.read_text(encoding="utf-8"))
+        for page in (self.en, self.zh):
+            markdown = page.read_text(encoding="utf-8")
+            self.assertIn("(https://github.com/arcnix-org/arcnix/releases/tag/v1.2.3)", markdown)
+            self.assertNotIn("/downloads/", markdown)
         self.assertIn("- 更新说明", self.zh.read_text(encoding="utf-8"))
