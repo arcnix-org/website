@@ -12,6 +12,8 @@ Edit the user guides in [docs/guide/en](docs/guide/en) and [docs/guide/zh-cn](do
 
 For releases with a `release-manifest.json`, the sync checks the manifest against GitHub and `SHA256SUMS`, verifies package names, sizes and digests, and stores the verified metadata for offline site builds. Earlier releases use the six legacy downloads.
 
+Before merging the sync PR, check both translations against the package table in the **Sync Arcnix release** run summary or the output of an online `python3 tools/sync_release.py --check`. **None selected** means the package explicitly lists no optional features. **Not reported** means the manifest omitted the field, as in v0.8.0. In that case, follow the link to the build matrix at the recorded commit when available. The table reports build flags only. Verify user-visible behavior separately.
+
 The active version and homepage release highlights live in [src/data/release.json](src/data/release.json). Run `python3 tools/sync_release.py` to check the latest stable Arcnix release, verify platform asset digests against `SHA256SUMS`, update `src/data/release.json`, and scaffold bilingual release notes. Run `python3 tools/sync_release.py --check` to verify the current website version and the upstream downloads.
 
 `.github/workflows/sync-release.yml` automates this by opening a pull request when:

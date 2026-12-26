@@ -92,3 +92,44 @@ class ManifestTests(unittest.TestCase):
                 verify.return_value = None
                 with self.assertRaises(SystemExit):
                     sync.main()
+
+    def test_online_check_reports_verified_flags_without_rewriting_editorial_content(self):
+        rows = self.manifest["packages"]
+        for row in rows:
+            row["features"] = ["copilot-local", "copilot-preview"] if row["platform"] == "macos-arm64" else []
+        self.verified(self.manifest)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            data, summary = root / "release.json", root / "summary.md"
+            summary.write_text("Earlier step\n")
+            original = json.dumps(dict(version="1.2.3", manifest=self.manifest, highlights=["curated"]))
+            data.write_text(original)
+            with (patch.multiple(sync, RELEASE_DATA=data, EN_GUIDES=root, ZH_GUIDES=root),
+                  patch.object(sys, "argv", ["sync_release.py", "--check"]),
+                  patch.object(sync, "fetch_release", return_value={"tag_name": "v1.2.3"}),
+                  patch.object(sync, "verify_assets", return_value=self.manifest)):
+                for path in sync.guide_paths("1.2.3"):
+                    path.write_text("Hand-edited")
+                self.assertEqual(sync.main(summary_path=str(summary)), 0)
+                self.assertEqual(data.read_text(), original)
+                for path in sync.guide_paths("1.2.3"):
+                    self.assertEqual(path.read_text(), "Hand-edited")
+            table = summary.read_text()
+            self.assertTrue(table.startswith("Earlier step\n"))
+            self.assertIn("| `macos-arm64` | `disk-image` | `copilot-local`, `copilot-preview` |", table)
+            self.assertEqual(table.count("None selected"), 5)
+
+    def test_old_manifests_do_not_imply_absent_features(self):
+        table = sync.build_summary(self.verified(self.manifest))
+        self.assertEqual(table.count("Not reported"), 6)
+        self.assertNotIn("None selected", table)
+        self.assertIn("/blob/" + self.manifest["commit"] + "/tools/release_targets.py", table)
+
+    def test_malformed_features_are_rejected_online_and_offline(self):
+        for features in (None, "chat", ["chat", "chat"], [1], [[]], [""], ["a|b"], ["a\nb"]):
+            with self.subTest(features=features):
+                self.manifest["packages"][0]["features"] = features
+                with self.assertRaisesRegex(SystemExit, "Invalid build features"):
+                    self.verified(self.manifest)
+                with self.assertRaisesRegex(SystemExit, "Invalid build features"):
+                    sync.download_names(dict(version="1.2.3", manifest=self.manifest))
