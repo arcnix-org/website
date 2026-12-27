@@ -4,7 +4,7 @@ import { repo, sections, sectionNames, sitePath, translate, type Locale } from '
 import '../styles/site.css';
 
 interface Props { locale: Locale; title: string; description: string; image?: string; bodyClass?: string }
-const { locale, title, description, image = '/media/viewers-tour.webp', bodyClass } = Astro.props;
+const { locale, title, description, image = '/media/arcnix.png', bodyClass } = Astro.props;
 const t = translate(locale);
 const language = t('en', 'zh-CN');
 const other = locale === 'en' ? 'zh-cn' : 'en';
@@ -18,7 +18,8 @@ const names = sectionNames(locale);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101516" />
+    <meta name="theme-color" content="#10141c" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>{title} · {brand}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

@@ -11,12 +11,12 @@ const intro = t('Open files, edit code and run a terminal on your server over SS
 <SiteLayout locale={locale} title={t('A desktop workspace for SSH servers', '通过 SSH 管理服务器的桌面工作台')} description={intro}>
   <section class="hero"><div class="wrap hero-inner">
     <div class="hero-copy">
-      <a class="hero-release" href={link(releaseGuide)}>{tag}<span></span>{t('Release notes','更新说明')}</a>
+      <a class="hero-release" href={link(releaseGuide)}><span>{tag}</span>{t('Release notes','更新说明')}<Icon name="arrow" /></a>
       <h1>{t('A desktop for','用桌面的方式')}<br/><em>{t('your servers.','管理服务器')}</em></h1>
       <p>{intro}</p>
       <div class="actions">
         <a class="button primary" id="downloads" href={link('downloads/')}><Icon name="download"/>{t('Download Arcnix','下载阿牛桌面')}</a>
-        <a class="hero-docs" href={link('docs/quick-start/')}>{t('Quick start','快速上手')}</a>
+        <a class="button hero-docs" href={link('docs/quick-start/')}><Icon name="book" />{t('Quick start','快速上手')}</a>
       </div>
     </div>
     <a class="hero-preview" id="walkthrough" href={link('videos/images-pdf/')}>
@@ -34,7 +34,7 @@ const intro = t('Open files, edit code and run a terminal on your server over SS
   </div></section>
   <section class="wrap section"><h2>{t('New in ', '本版更新 · ')}{tag}</h2>
     <div class="page-links">
-      {releaseHighlights.length === 0 && <a href={link(releaseGuide)}>{t('Read the release notes', '查看更新说明')}</a>}
+      {releaseHighlights.length === 0 && <a href={link(releaseGuide)}>{t('Read the release notes', '查看更新说明')}<Icon name="arrow" /></a>}
       {releaseHighlights.map(item => (
         <a href={link(releaseGuide) + '#' + item.anchor[locale]}>{item.label[locale]}</a>
       ))}

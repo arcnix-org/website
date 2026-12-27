@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 300" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="shadow" x2="0" y2="1">
+      <stop stop-color="#303341"/>
+      <stop offset="1" stop-color="#10141c"/>
+    </linearGradient>
+    <linearGradient id="ember" x2=".2" y2="1">
+      <stop stop-color="#ff806e"/>
+      <stop offset=".35" stop-color="#e3422c"/>
+      <stop offset="1" stop-color="#521f29"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#ed432e"/>
+      <stop offset=".34" stop-color="#ff9480"/>
+      <stop offset=".65" stop-color="#912e2c"/>
+      <stop offset="1" stop-color="#ff6650"/>
+    </linearGradient>
+    <path id="fold" d="M-50 98 127 203 252 224 494 161 664 202 871 262 1120 169 1361 208 1650 30"/>
+    <g id="lines">
+      <use href="#fold"/>
+      <use href="#fold" y="7"/>
+      <use href="#fold" y="14"/>
+      <use href="#fold" y="21"/>
+    </g>
+  </defs>
+  <path fill="url(#shadow)" d="M0 47 112 154 335 218 578 101 855 208 1188 135 1405 153 1600 4V300H0Z"/>
+  <path fill="#673039" d="M112 154 335 218 578 101 433 227 246 258Z"/>
+  <path fill="#763131" d="M1600 4 1405 153 1321 224 1520 119Z"/>
+  <path fill="url(#ember)" d="M0 128 127 203 252 224 494 161 664 202 871 262 1120 169 1361 208 1600 61V300H0Z"/>
+  <path fill="#151a25" d="M0 128 127 203 252 224 494 161 338 300H0ZM494 161 664 202 871 262 1120 169 1001 300H800ZM1361 208 1600 61 1488 300H1191Z"/>
+  <g fill="none" stroke="url(#edge)" stroke-linejoin="round">
+    <use href="#fold" stroke-width="1.5"/>
+    <use href="#lines" y="7" opacity=".56"/>
+    <use href="#lines" y="35" opacity=".38"/>
+    <use href="#lines" y="63" opacity=".25"/>
+    <use href="#lines" y="91" opacity=".14"/>
+  </g>
+  <path fill="url(#shadow)" d="M0 205 230 287 431 226 579 265 788 280 926 267 1022 285 1276 244 1393 261 1600 144V300H0Z"/>
+  <path fill="#111620" d="M0 205 230 287 431 226 320 300H0ZM579 265 788 280 926 267 872 300H664ZM1276 244 1393 261 1600 144V300H1484Z"/>
+</svg>
