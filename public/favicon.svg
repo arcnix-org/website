@@ -4,11 +4,11 @@
   <style>
     .accent { fill: #E53924; }
     .bevel { fill: #F4604C; }
-    .skull { fill: #181D26; }
+    .skull { fill: #637695; }
     @media (prefers-color-scheme: dark) {
       .accent { fill: #FF5A43; }
       .bevel { fill: #FF806E; }
-      .skull { fill: #EEF3F8; }
+      .skull { fill: #7D90AD; }
     }
   </style>
   <path class="accent" d="M 104 42 L 114 114 L 164 166 L 256 152 L 348 166 L 398 114 L 408 42 L 458 118 L 436 196 L 348 228 L 256 268 L 164 228 L 76 196 L 54 118 Z"/>
